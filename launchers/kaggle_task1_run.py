@@ -5,17 +5,27 @@ import glob, os, shutil, subprocess, sys
 
 def sh(cmd):
     print("+", cmd, flush=True)
-    subprocess.run(cmd, shell=True, check=True)
+    subprocess.run(["bash", "-o", "pipefail", "-c", cmd], check=True)
 
 
 src = os.path.dirname(glob.glob("/kaggle/input/**/task1/run.py", recursive=True)[0])
 root = os.path.dirname(src)
 shutil.copytree(root, "/kaggle/working/le", dirs_exist_ok=True)
 os.chdir("/kaggle/working/le")
+# Kaggle's unzip depth for dataset folders varies, so place each locked file where the code expects it.
+def place(pattern, dest, is_dir=False):
+    hits = [h for h in glob.glob(f"/kaggle/input/**/{pattern}", recursive=True) if os.path.isdir(h) == is_dir]
+    assert hits, f"not found in the code dataset: {pattern}"
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    (shutil.copytree(hits[0], dest, dirs_exist_ok=True) if is_dir else shutil.copy(hits[0], dest))
+    print("placed", hits[0], "->", dest, flush=True)
+place("public_locked", "data/course/data/public_locked", is_dir=True)
+place("SHA256SUMS.json", "data/course/SHA256SUMS.json")
+place("local_source_revisions.json", "data/local_source_revisions.json")
 os.environ["CODE_SHA"] = open("CODE_SHA").read().strip()
 sh(f"{sys.executable} -m pip install -q transformers==4.57.1 huggingface_hub==0.36.2")
 sh("nvidia-smi --query-gpu=name,memory.total --format=csv")
-prev = glob.glob("/kaggle/input/**/results/task1", recursive=True)   # stage B reuses stage A's AWQ scales and stats
+prev = [h for h in glob.glob("/kaggle/input/**/results/task1", recursive=True) if os.path.isdir(h)]   # stage B reuses stage A's AWQ scales and stats
 out = "/kaggle/working/results/task1"
 if prev:
     shutil.copytree(prev[0], out, dirs_exist_ok=True)
