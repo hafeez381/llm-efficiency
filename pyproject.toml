@@ -1,0 +1,22 @@
+[project]
+name = "llm-efficiency"
+version = "0.1.0"
+description = "ATML PA4: model compression, efficient attention and KV memory, speculative decoding"
+requires-python = ">=3.12,<3.13"
+# transformers and huggingface_hub are pinned by the PA4 spec. The spec's "course
+# environment lock" is not supplied, so other packages are pinned by uv.lock and every
+# run records pip freeze plus torch/CUDA versions in results/env/ (working doc S1).
+dependencies = [
+    "transformers==4.57.1",
+    "huggingface_hub==0.36.2",
+    "datasets>=3,<5",
+    "torch>=2.4",
+    "peft>=0.13",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
