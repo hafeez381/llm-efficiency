@@ -21,6 +21,11 @@ def place(pattern, dest, is_dir=False):
     print("placed", hits[0], "->", dest, flush=True)
 place("public_locked", "data/course/data/public_locked", is_dir=True)
 place("SHA256SUMS.json", "data/course/SHA256SUMS.json")
+import gzip   # Kaggle stores uploaded .gz files decompressed; restore the names the code reads
+for f in glob.glob("data/course/data/public_locked/*.jsonl"):
+    with open(f, "rb") as src, gzip.open(f + ".gz", "wb") as dst:
+        shutil.copyfileobj(src, dst)
+    print("recompressed", f, flush=True)
 place("local_source_revisions.json", "data/local_source_revisions.json")
 os.environ["CODE_SHA"] = open("CODE_SHA").read().strip()
 sh(f"{sys.executable} -m pip install -q transformers==4.57.1 huggingface_hub==0.36.2")
