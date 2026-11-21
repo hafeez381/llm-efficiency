@@ -1,0 +1,23 @@
+# Kaggle script kernel (T4, internet on): run one Task 1 stage from the private code dataset.
+# STAGE is prepended by scripts/kaggle_task1.sh. Outputs land in /kaggle/working/results/task1.
+import glob, os, shutil, subprocess, sys
+
+
+def sh(cmd):
+    print("+", cmd, flush=True)
+    subprocess.run(cmd, shell=True, check=True)
+
+
+src = os.path.dirname(glob.glob("/kaggle/input/**/task1/run.py", recursive=True)[0])
+root = os.path.dirname(src)
+shutil.copytree(root, "/kaggle/working/le", dirs_exist_ok=True)
+os.chdir("/kaggle/working/le")
+os.environ["CODE_SHA"] = open("CODE_SHA").read().strip()
+sh(f"{sys.executable} -m pip install -q transformers==4.57.1 huggingface_hub==0.36.2")
+sh("nvidia-smi --query-gpu=name,memory.total --format=csv")
+prev = glob.glob("/kaggle/input/**/results/task1", recursive=True)   # stage B reuses stage A's AWQ scales and stats
+out = "/kaggle/working/results/task1"
+if prev:
+    shutil.copytree(prev[0], out, dirs_exist_ok=True)
+sh(f"{sys.executable} -m task1.run --stage {STAGE} --mode full --out {out} 2>&1 | tee /kaggle/working/task1_stage{STAGE}.log")
+shutil.rmtree("/kaggle/working/le")   # keep only results and the log in the kernel output

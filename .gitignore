@@ -7,3 +7,4 @@ data/cache/
 *.safetensors
 report/
 .DS_Store
+outputs/
