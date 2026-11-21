@@ -141,7 +141,7 @@ def figures(cond, res, out):
     import matplotlib.pyplot as plt
     plt.rcParams.update({"font.size": 8, "font.family": "serif", "font.serif": ["Times New Roman", "Times", "STIXGeneral"],
                          "mathtext.fontset": "stix", "axes.linewidth": 0.6, "savefig.bbox": "tight"})
-    tag = lambda a, t: a.text(-0.22, 1.02, t, transform=a.transAxes, fontsize=8)
+    ptag = lambda a, t: a.text(-0.22, 1.02, t, transform=a.transAxes, fontsize=8)
     base = cond["fp16"]
     # Figure 1: pruning quality vs sparsity, and quantization quality vs packed MB
     fig, ax = plt.subplots(1, 3, figsize=(5.5, 1.9))
@@ -164,7 +164,7 @@ def figures(cond, res, out):
             ax[2].plot(*zip(*pts), mk, ms=3, label={"Q1": "Q1 uniform", "Q2": "Q2 AWQ-style", "Q3": "Q3 mixed"}[tag])
     ax[2].plot([base["fp16_bytes"] / 1e6], [base["wikitext2"]["ppl"]], "k*", label="FP16")
     ax[2].set_xlabel("packed model size incl. metadata (MB)"); ax[2].set_ylabel("WikiText-2 perplexity"); ax[2].legend(fontsize=6, frameon=False)
-    for a_, t in zip(ax, "abc"): tag(a_, f"({t})")
+    for a_, t in zip(ax, "abc"): ptag(a_, f"({t})")
     fig.tight_layout(); fig.savefig(out / "t1_tradeoffs.pdf"); plt.close(fig)
     # Figure 2: sensitivity and allocation maps
     alloc, grid, probes = read_json(res / "allocations.json"), read_json(res / "owl_dev_grid.json"), read_json(res / "q3_probes.json")
@@ -186,7 +186,7 @@ def figures(cond, res, out):
             ax[2].plot(range(L), [[2, 3, 4, 8].index(b) for b in bits], "o" if key == "int4" else "x", color=c, ms=2.5, label=f"Q3 {key.upper()}")
     fig.colorbar(im, ax=ax[2], label="log10 calibration ΔNLL")
     ax[2].legend(fontsize=5, frameon=False, loc="upper right")
-    for a_, t in zip(ax, "abc"): tag(a_, f"({t})")
+    for a_, t in zip(ax, "abc"): ptag(a_, f"({t})")
     fig.tight_layout(); fig.savefig(out / "t1_sensitivity.pdf"); plt.close(fig)
 
 
