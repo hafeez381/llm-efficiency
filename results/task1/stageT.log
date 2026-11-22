@@ -1,0 +1,24 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795317051.923846      36 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+time fp16
+time P1_s25
+time P1_s50
+time P1_s75
+time P2_s25
+time P2_s50
+time P2_s75
+time fp16
+time P2_2of4
+time P3_s50
+time P3_s75
+time Q1_b8
+time Q2_b8
+time Q1_b4
+time fp16
+time Q2_b4
+time Q1_b3
+time Q2_b3
+time Q3_int4
+time Q3_int3
+time fp16
