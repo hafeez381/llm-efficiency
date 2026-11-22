@@ -1,18 +1,15 @@
 """D4: exact multiple-choice knapsack over blocks. Minimize summed probe dNLL subject to packed bytes."""
-import math
-
-
-def dp_allocate(delta, block_bytes, budget, fixed, unit=4096):
+def dp_allocate(delta, block_bytes, budget, fixed):
     """delta[l][b], block_bytes[l][b] for b in bits; returns ({l: b}, predicted sum delta, total bytes)."""
     L = len(delta); bits = sorted(delta[0])
-    cap = (budget - fixed) // unit
+    cap = budget - fixed   # exact bytes: rounding costs up can push an allocation that fits exactly over the budget
     INF = float("inf")
     best = {0: (0.0, [])}
     for l in range(L):
         nxt = {}
         for used, (cost, choice) in best.items():
             for b in bits:
-                u = used + math.ceil(block_bytes[l][b] / unit)
+                u = used + block_bytes[l][b]
                 if u > cap:
                     continue
                 c = cost + delta[l][b]

@@ -58,10 +58,17 @@ def test_dp_matches_bruteforce():
     delta = [{b: float(torch.rand(1)) / b for b in bits} for _ in range(5)]
     bb = [{b: 1000 * b + 37 * l for b in bits} for l in range(5)]
     budget, fixed = 4096 * 6 + 500, 300
-    choice, cost, total = dp_allocate(delta, bb, budget, fixed, unit=1)
+    choice, cost, total = dp_allocate(delta, bb, budget, fixed)
     best = min((sum(delta[l][c[l]] for l in range(5)), c) for c in itertools.product(bits, repeat=5)
                if fixed + sum(bb[l][c[l]] for l in range(5)) <= budget)
     assert abs(cost - best[0]) < 1e-12 and total <= budget
+
+
+def test_dp_keeps_allocation_that_fits_exactly():
+    delta = [{3: 1.0, 4: 0.0} for _ in range(3)]
+    bb = [{3: 3000, 4: 4097} for _ in range(3)]
+    choice, cost, total = dp_allocate(delta, bb, 300 + 3 * 4097, 300)
+    assert choice == [4, 4, 4] and cost == 0.0 and total == 300 + 3 * 4097
 
 
 def test_sparse_bytes():
