@@ -1,0 +1,30 @@
+{
+ "platform": "Kaggle script kernel",
+ "gpu": "Tesla T4, 15360 MiB",
+ "python": "3.13",
+ "transformers": "4.57.1 (pinned)",
+ "huggingface_hub": "0.36.2 (pinned)",
+ "torch": "Kaggle image default, not recorded (launcher deleted results/env before the fix in the next commit)",
+ "runs": [
+  {
+   "kernel": "pa4-t1-stage-a v4",
+   "code_sha": "47e94ce",
+   "produced": "fp16, P1_s25-75, P2_s25-75, Q1_b8/4/3, calib stats, rq11 stats, AWQ scale search; stopped at the FP16 rescaling gate"
+  },
+  {
+   "kernel": "pa4-t1-stage-a v5",
+   "code_sha": "723e444",
+   "produced": "AWQ rescaling check (FP32), Q2_b8/4/3, P3 dev grid, Q3 probes; allocations superseded (allocations_rounded_v5.json)"
+  },
+  {
+   "kernel": "pa4-t1-stage-a v6",
+   "code_sha": "ae523e6",
+   "produced": "allocations.json (exact-byte knapsack)"
+  },
+  {
+   "kernel": "pa4-t1-stage-b v1",
+   "code_sha": "cc25f51",
+   "produced": "P3_s50, P3_s75, Q3_int4, Q3_int3, P2_2of4"
+  }
+ ]
+}
