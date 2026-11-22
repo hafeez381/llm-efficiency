@@ -35,4 +35,5 @@ out = "/kaggle/working/results/task1"
 if prev:
     shutil.copytree(prev[0], out, dirs_exist_ok=True)
 sh(f"{sys.executable} -m task1.run --stage {STAGE} --mode full --out {out} 2>&1 | tee /kaggle/working/task1_stage{STAGE}.log")
+shutil.copytree("/kaggle/working/le/results/env", "/kaggle/working/results/env", dirs_exist_ok=True)   # keep GPU, versions and code sha
 shutil.rmtree("/kaggle/working/le")   # keep only results and the log in the kernel output
