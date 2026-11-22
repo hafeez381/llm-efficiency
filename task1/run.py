@@ -25,8 +25,8 @@ class Ctx:
         self.mode, self.out = mode, pathlib.Path(out)
         smoke = mode == "smoke"
         dev = "cuda" if torch.cuda.is_available() else "cpu"
-        self.model, self.tok = load(dev, "Qwen/Qwen2.5-0.5B" if smoke else "Qwen/Qwen2.5-1.5B",
-                                    torch.float32 if dev == "cpu" else torch.float16)
+        self.dtype = torch.float32 if dev == "cpu" else torch.float16
+        self.model, self.tok = load(dev, "Qwen/Qwen2.5-0.5B" if smoke else "Qwen/Qwen2.5-1.5B", self.dtype)
         c = counts(self.model)
         if not smoke:
             assert_same("eligible weights", c["eligible"], N_ELIGIBLE)
@@ -211,20 +211,28 @@ def awq_scales(ctx, bits=(2, 3, 4, 8)):
 
 @torch.no_grad()
 def awq_rescale_check(ctx, scales_all):
-    """D6 gate: folding the scales without rounding must preserve the model's outputs."""
+    """D6 gate. The spec asks that the full-precision rescaling preserve outputs before rounding, so the
+    model is cast to FP32 for this check. FP16 storage of the folded weights is recorded alongside, since
+    re-rounding every scaled weight and norm to FP16 adds its own small logit shift."""
     f = ctx.path("awq_rescale_check.json")
     if f.exists(): return
-    fresh(ctx)
-    ids = torch.tensor(ctx.calib[:4], device=ctx.model.device)
-    ref = ctx.model(input_ids=ids).logits.float()
     L = len(ctx.model.model.layers)
-    awq.apply(ctx.model, {li: scales_all[4][li] for li in range(L)}, [None] * L)
-    got = ctx.model(input_ids=ids).logits.float()
-    d = (got - ref).abs().max().item()
-    agree = (got.argmax(-1) == ref.argmax(-1)).float().mean().item()
-    write_json(f, {"max_abs_logit_diff": d, "argmax_agreement": agree, "tolerance": 1e-2 if ctx.cuda else 1e-3})
+    ids = torch.tensor(ctx.calib[:4], device=ctx.model.device)
+    out = {"sequences": 4, "tokens_per_sequence": len(ctx.calib[0])}
+    for tag, dtype in (("fp32", torch.float32), ("fp16", ctx.model.dtype)):
+        fresh(ctx)
+        ctx.model.to(dtype)
+        ref = ctx.model(input_ids=ids).logits.float()
+        awq.apply(ctx.model, {li: scales_all[4][li] for li in range(L)}, [None] * L)
+        got = ctx.model(input_ids=ids).logits.float()
+        out[tag] = {"max_abs_logit_diff": (got - ref).abs().max().item(),
+                    "argmax_agreement": (got.argmax(-1) == ref.argmax(-1)).float().mean().item()}
+        del ref, got
+        ctx.model.to(ctx.dtype)
+    out["tolerance_fp32"] = 1e-3
+    write_json(f, out)
     fresh(ctx)
-    check(d <= (5e-2 if ctx.cuda else 1e-3), f"AWQ rescaling changed outputs before rounding: {d}")
+    check(out["fp32"]["max_abs_logit_diff"] <= 1e-3, f"AWQ rescaling changed FP32 outputs before rounding: {out['fp32']}")
 
 
 def p2_zero_count(ctx, s):
