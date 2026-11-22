@@ -361,9 +361,44 @@ def stage_b(ctx, alloc_path):
     run_condition(ctx, "P2_2of4", build_prune(ctx, "wanda", two_four=True), {"family": "pruning", "method": "2:4 Wanda", "sparsity_target": 0.5})
 
 
+def stage_t(ctx, alloc_path):
+    """Re-time every condition in one kernel session, so latency differences are not GPU-instance differences.
+    FP16 is timed first, between every 6 conditions and last, to show drift within the session."""
+    f = ctx.path("timing_same_session.json")
+    if f.exists(): return
+    alloc = read_json(alloc_path)
+    calibration_stats(ctx)
+    scales_all = awq_scales(ctx)
+    L = len(ctx.model.model.layers)
+    b = {"P1_s25": build_prune(ctx, "magnitude", 0.25), "P1_s50": build_prune(ctx, "magnitude", 0.5),
+         "P1_s75": build_prune(ctx, "magnitude", 0.75), "P2_s25": build_prune(ctx, "wanda", 0.25),
+         "P2_s50": build_prune(ctx, "wanda", 0.5), "P2_s75": build_prune(ctx, "wanda", 0.75),
+         "P2_2of4": build_prune(ctx, "wanda", two_four=True)}
+    for k, a in alloc["P3"].items():
+        b[f"P3_{k}"] = build_prune(ctx, "wanda", zeros_per_proj=a["zeros_per_proj"])
+    for bits in (8, 4, 3):
+        b[f"Q1_b{bits}"] = build_q1(ctx, bits)
+        b[f"Q2_b{bits}"] = build_awq(ctx, [bits] * L, scales_all)
+    for k, a in alloc["Q3"].items():
+        b[f"Q3_{k}"] = build_awq(ctx, a["bits_per_block"], scales_all)
+    order, names = [], list(b)
+    for i in range(0, len(names), 6):
+        order += ["fp16"] + names[i:i + 6]
+    order.append("fp16")
+    out = {"order": order, "runs": []}
+    for name in order:
+        print("time", name, flush=True)
+        fresh(ctx)
+        if name != "fp16":
+            b[name](ctx.model)
+        out["runs"].append({"name": name, **resources.measure(ctx.model)})
+        fresh(ctx)
+    write_json(f, out)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["A", "B"], required=True)
+    ap.add_argument("--stage", choices=["A", "B", "T"], required=True)
     ap.add_argument("--mode", choices=["smoke", "full"], default="smoke")
     ap.add_argument("--out", default="results/task1")
     ap.add_argument("--allocations", default="task1/configs/allocations.json")
@@ -373,8 +408,10 @@ def main():
                 model=ctx.model.config._name_or_path, dtype=str(ctx.model.dtype), attn=ctx.model.config._attn_implementation)
     if a.stage == "A":
         stage_a(ctx)
-    else:
+    elif a.stage == "B":
         stage_b(ctx, a.allocations)
+    else:
+        stage_t(ctx, a.allocations)
 
 
 if __name__ == "__main__":
