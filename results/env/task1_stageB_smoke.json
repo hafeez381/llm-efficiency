@@ -1,0 +1,36 @@
+{
+  "time": "2026-11-21 22:34:05 +0500",
+  "python": "3.12.14",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "cuda": null,
+  "transformers": "4.57.1",
+  "huggingface_hub": "0.36.2",
+  "device": "cpu",
+  "code_sha": null,
+  "git_sha": "5ab6c392902a02ffe5f090a48478b025da529924",
+  "git_dirty": true,
+  "pip_freeze": [
+    ""
+  ],
+  "source_revisions": {
+    "c4": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+    "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+    "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+    "model_base": "8faed761d45a263340a0528343f099c05c9a4323",
+    "model_target": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "model_draft": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "calib_sha": "df4acd0b978a79ac991d12c0829105d4690cf4d07fda394df088ebd891422612",
+  "hellaswag_format": {
+    "task": "hellaswag (lm-evaluation-harness v1.0 preprocessing), zero-shot",
+    "context": "preprocess(activity_label + ': ' + ctx_a + ' ' + ctx_b.capitalize())",
+    "continuation": "' ' + preprocess(ending); scored tokens = tok(ctx + cont) minus tok(ctx)",
+    "acc": "argmax sum log p(continuation)",
+    "acc_norm": "argmax sum log p(continuation) / len(preprocess(ending)) in characters"
+  },
+  "model": "Qwen/Qwen2.5-0.5B",
+  "dtype": "torch.float32",
+  "attn": "sdpa"
+}

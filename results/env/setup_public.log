@@ -1,0 +1,31 @@
+OK: 22 course files match SHA256SUMS.json
+PASS MQAR: 9216 deterministic rows, 9 cells
+PASS KV: 180 prompt cases, char spans (not tokenizer lengths)
+PASS short: 300 60
+PASS hellaswag_val_ids 2000
+PASS gsm8k_train_ids 500
+PASS gsm8k_test_ids 60
+
+PASS: available local assets structurally valid.
+NOT CHECKED: dataset revision hashes, locked token windows, prefix banks, model retrieval accuracy.
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+OK
+Locked upstream revisions in data/local_source_revisions.json
+Generating train split:   0%|          | 0/39905 [00:00<?, ? examples/s]Generating train split:  68%|██████▊   | 27000/39905 [00:00<00:00, 231560.82 examples/s]Generating train split: 100%|██████████| 39905/39905 [00:00<00:00, 273199.85 examples/s]
+Generating test split:   0%|          | 0/10003 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 10003/10003 [00:00<00:00, 237652.36 examples/s]
+Generating validation split:   0%|          | 0/10042 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 10042/10042 [00:00<00:00, 258487.22 examples/s]
+Wrote data/public_locked/hellaswag_val_locked.jsonl.gz (755,571 bytes)
+Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 254912.44 examples/s]
+Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 312188.19 examples/s]
+Wrote data/public_locked/gsm8k_train_locked.jsonl.gz (119,802 bytes)
+Wrote data/public_locked/gsm8k_test_locked.jsonl.gz (15,053 bytes)
+Wrote data/public_locked/c4_calibration_locked.jsonl.gz (122,529 bytes)
+Wrote data/public_locked/c4_development_locked.jsonl.gz (31,376 bytes)
+Wrote data/public_locked/c4_validation_windows_locked.jsonl.gz (97,845 bytes)
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 4358/4358 [00:00<00:00, 278516.77 examples/s]
+Generating train split:   0%|          | 0/36718 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 36718/36718 [00:00<00:00, 871624.46 examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 3760/3760 [00:00<00:00, 880988.94 examples/s]
+Wrote data/public_locked/wikitext2_test_windows_locked.jsonl.gz (99,381 bytes)
+Public data available locally. Preserve data/local_source_revisions.json for reproducibility.
