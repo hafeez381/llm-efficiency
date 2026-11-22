@@ -155,7 +155,7 @@ def figures(cond, res, out):
         ax[0].plot([50], [cond["P2_2of4"]["wikitext2"]["ppl"]], "kx", label="Wanda 2:4"); ax[1].plot([50], [100 * cond["P2_2of4"]["hellaswag_diag"]["acc_norm"]], "kx")
     ax[0].axhline(base["wikitext2"]["ppl"], color="grey", lw=0.6, ls="--"); ax[1].axhline(100 * base["hellaswag_diag"]["acc_norm"], color="grey", lw=0.6, ls="--")
     ax[0].set_yscale("log"); ax[0].set_xlabel("eligible-weight sparsity (%)"); ax[0].set_ylabel("WikiText-2 perplexity (log)")
-    ax[1].set_xlabel("eligible-weight sparsity (%)"); ax[1].set_ylabel("HellaSwag acc_norm, n = 512 (%)")
+    ax[1].set_xlabel("eligible-weight sparsity (%)"); ax[1].set_ylabel("HellaSwag acc_norm (%)")
     ax[0].legend(fontsize=6, frameon=False)
     for tag, mk in (("Q1", "o-"), ("Q2", "s-"), ("Q3", "^")):
         ks = [k for k in ORDER if k.startswith(tag) and k in cond]
@@ -184,7 +184,7 @@ def figures(cond, res, out):
         if key in alloc["Q3"]:
             bits = alloc["Q3"][key]["bits_per_block"]
             ax[2].plot(range(L), [[2, 3, 4, 8].index(b) for b in bits], "o" if key == "int4" else "x", color=c, ms=2.5, label=f"Q3 {key.upper()}")
-    fig.colorbar(im, ax=ax[2], label="log10 calibration ΔNLL")
+    fig.colorbar(im, ax=ax[2], label="log10 calibration ΔNLL (nats)")
     ax[2].legend(fontsize=5, frameon=False, loc="upper right")
     for a_, t in zip(ax, "abc"): ptag(a_, f"({t})")
     fig.tight_layout(); fig.savefig(out / "t1_sensitivity.pdf"); plt.close(fig)
