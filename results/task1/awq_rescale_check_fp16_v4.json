@@ -1,0 +1,5 @@
+{
+  "max_abs_logit_diff": 0.24951171875,
+  "argmax_agreement": 0.99853515625,
+  "tolerance": 0.01
+}

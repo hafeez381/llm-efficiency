@@ -1,0 +1,53 @@
+{
+  "n_conditions": 17,
+  "spearman_layer_err_vs_wikitext2_nll": {
+    "rho": 0.965686274509804,
+    "p": 3.446356358407722e-10
+  },
+  "spearman_layer_err_vs_c4val_nll": {
+    "rho": 0.9754901960784315,
+    "p": 2.8428732666900957e-11
+  },
+  "spearman_layer_err_vs_hs512_acc_norm": {
+    "rho": -0.9330099374272106,
+    "p": 4.730192706092318e-08
+  },
+  "calibration_to_heldout": {
+    "P3_s50": {
+      "dev_nll_P3_minus_P2": -0.02202756250907756,
+      "wt2_nll_P3_minus_P2": -0.054422856998443514,
+      "c4_nll_P3_minus_P2": -0.02974575935363788,
+      "layer_err_P3_minus_P2": 0.0019323699481434073
+    },
+    "P3_s75": {
+      "dev_nll_P3_minus_P2": -4.883844468924863,
+      "wt2_nll_P3_minus_P2": -4.8616486521148685,
+      "c4_nll_P3_minus_P2": -5.195930121002198,
+      "layer_err_P3_minus_P2": 0.00983574963663053
+    },
+    "Q3_int4": {
+      "dev_nll_Q3_minus_Q2": 0.0,
+      "wt2_nll_Q3_minus_Q2": 5.1475563049407924e-05,
+      "c4_nll_Q3_minus_Q2": 2.042488098163986e-05,
+      "calib_nll_measured_minus_predicted": 0.0031128993472986366,
+      "predicted_delta_sum": 0.04778772790837449,
+      "measured_delta": 0.050900627255673125
+    },
+    "Q3_int3": {
+      "dev_nll_Q3_minus_Q2": 0.0,
+      "wt2_nll_Q3_minus_Q2": -0.00010064327239955873,
+      "c4_nll_Q3_minus_Q2": -3.66897583008452e-05,
+      "calib_nll_measured_minus_predicted": 0.06112722034790563,
+      "predicted_delta_sum": 0.22473347117056042,
+      "measured_delta": 0.28586069151846605
+    }
+  },
+  "selection_effort": {
+    "calibration_stats_s": 20.19733691215515,
+    "awq_search_s_all_bits": 1231.0122785568237,
+    "p3_lod_and_dev_grid_s": 125.79520440101624,
+    "p3_candidates": 12,
+    "q3_probe_s": 2111.563448190689,
+    "q3_probes": 112
+  }
+}

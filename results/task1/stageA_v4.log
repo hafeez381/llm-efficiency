@@ -1,0 +1,61 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795297175.580732      35 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+condition fp16
+condition P1_s25
+condition P1_s50
+condition P1_s75
+condition P2_s25
+condition P2_s50
+condition P2_s75
+condition Q1_b8
+condition Q1_b4
+condition Q1_b3
+awq block 0
+awq block 1
+awq block 2
+awq block 3
+awq block 4
+awq block 5
+awq block 6
+awq block 7
+awq block 8
+awq block 9
+awq block 10
+awq block 11
+awq block 12
+awq block 13
+awq block 14
+awq block 15
+awq block 16
+awq block 17
+awq block 18
+awq block 19
+awq block 20
+awq block 21
+awq block 22
+awq block 23
+awq block 24
+awq block 25
+awq block 26
+awq block 27
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/le/task1/run.py", line 373, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/le/task1/run.py", line 367, in main
+    stage_a(ctx)
+    ~~~~~~~^^^^^
+  File "/kaggle/working/le/task1/run.py", line 321, in stage_a
+    awq_rescale_check(ctx, scales_all)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/le/task1/run.py", line 227, in awq_rescale_check
+    check(d <= (5e-2 if ctx.cuda else 1e-3), f"AWQ rescaling changed outputs before rounding: {d}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/le/common/guards.py", line 16, in check
+    raise GuardError(msg)
+common.guards.GuardError: AWQ rescaling changed outputs before rounding: 0.24951171875

@@ -1,0 +1,13 @@
+{
+  "sequences": 4,
+  "tokens_per_sequence": 512,
+  "fp32": {
+    "max_abs_logit_diff": 0.00017547607421875,
+    "argmax_agreement": 1.0
+  },
+  "fp16": {
+    "max_abs_logit_diff": 0.24951171875,
+    "argmax_agreement": 0.99853515625
+  },
+  "tolerance_fp32": 0.001
+}

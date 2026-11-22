@@ -1,0 +1,17 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795315095.471804      36 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+skip fp16
+skip P1_s25
+skip P1_s50
+skip P1_s75
+skip P2_s25
+skip P2_s50
+skip P2_s75
+skip Q1_b8
+skip Q1_b4
+skip Q1_b3
+skip Q2_b8
+skip Q2_b4
+skip Q2_b3
+stage A done; commit allocations.json before stage B
