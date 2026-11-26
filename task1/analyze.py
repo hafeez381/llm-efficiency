@@ -144,7 +144,7 @@ def figures(cond, res, out):
     ptag = lambda a, t: a.text(-0.22, 1.02, t, transform=a.transAxes, fontsize=8)
     base = cond["fp16"]
     # Figure 1: pruning quality vs sparsity, and quantization quality vs packed MB
-    fig, ax = plt.subplots(1, 3, figsize=(5.5, 1.9))
+    fig, ax = plt.subplots(1, 3, figsize=(5.25, 1.9))
     for tag, mk in (("P1", "o-"), ("P2", "s-"), ("P3", "^")):
         ks = [k for k in ORDER if k.startswith(tag + "_s") and k in cond]
         if ks:
