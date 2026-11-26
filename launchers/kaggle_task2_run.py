@@ -20,6 +20,7 @@ STAGES = {
             f"task2.mqar_eval --what sweep --mode full --out {R}/mqar",
             f"task2.kv_run --mode full --out {R}/kv",
             f"task2.kv_bench --mode full --out {R}/kv"],
+    "attn": [f"task2.bench_attn --mode full --out {R}/attn"],
     "kv": [f"task2.kv_run --mode full --out {R}/kv"],
     "mqar": [f"task2.mqar_train --group b1b2 --mode full --out {R}/mqar"],
     "b3": [f"task2.mqar_train --group b3 --mode full --out {R}/mqar",
