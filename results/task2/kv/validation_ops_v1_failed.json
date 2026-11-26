@@ -1,0 +1,48 @@
+{
+  "split_vs_full": [
+    {
+      "id": "KV-2048-start-0-00",
+      "max_abs": 0.0390625,
+      "argmax_equal": true
+    },
+    {
+      "id": "KV-2048-start-0-01",
+      "max_abs": 0.04296875,
+      "argmax_equal": true
+    },
+    {
+      "id": "KV-2048-start-0-02",
+      "max_abs": 0.056640625,
+      "argmax_equal": true
+    },
+    {
+      "id": "KV-2048-start-0-03",
+      "max_abs": 0.048828125,
+      "argmax_equal": true
+    },
+    {
+      "id": "KV-2048-start-0-04",
+      "max_abs": 0.04443359375,
+      "argmax_equal": true
+    },
+    {
+      "id": "KV-2048-start-0-05",
+      "max_abs": 0.0546875,
+      "argmax_equal": true
+    },
+    {
+      "id": "KV-2048-start-0-06",
+      "max_abs": 0.0703125,
+      "argmax_equal": true
+    },
+    {
+      "id": "KV-2048-start-0-07",
+      "max_abs": 0.046875,
+      "argmax_equal": true
+    }
+  ],
+  "full_retention_identical": 180,
+  "full_retention_n": 180,
+  "mismatched": [],
+  "scoring_vs_eager_max_abs": NaN
+}

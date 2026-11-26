@@ -1,0 +1,112 @@
+/kaggle/working/le/task2/attention.py:53: UserWarning: Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:986.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=True)
+/kaggle/working/le/task2/attention.py:53: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:552.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=True)
+/kaggle/working/le/task2/attention.py:53: UserWarning: Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:988.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=True)
+/kaggle/working/le/task2/attention.py:53: UserWarning: Flash attention only supports gpu architectures in the range [sm80, sm121]. Attempting to run on a sm 7.5 gpu. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:342.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=True)
+/kaggle/working/le/task2/attention.py:53: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:990.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=True)
+/kaggle/working/le/task2/attention.py:53: UserWarning: cuDNN attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:706.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=True)
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:335.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/usr/local/lib/python3.13/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+dense float32 256 ok
+tiled_64 float32 256 ok
+tiled_128 float32 256 ok
+tiled_256 float32 256 ok
+sdpa_default float32 256 ok
+sdpa_flash float32 256 unsupported
+sdpa_efficient float32 256 ok
+sdpa_math float32 256 ok
+dense float16 256 ok
+tiled_64 float16 256 ok
+tiled_128 float16 256 ok
+tiled_256 float16 256 ok
+sdpa_default float16 256 ok
+sdpa_flash float16 256 unsupported
+sdpa_efficient float16 256 ok
+sdpa_math float16 256 ok
+dense float32 512 ok
+tiled_64 float32 512 ok
+tiled_128 float32 512 ok
+tiled_256 float32 512 ok
+sdpa_default float32 512 ok
+sdpa_flash float32 512 unsupported
+sdpa_efficient float32 512 ok
+sdpa_math float32 512 ok
+dense float16 512 ok
+tiled_64 float16 512 ok
+tiled_128 float16 512 ok
+tiled_256 float16 512 ok
+sdpa_default float16 512 ok
+sdpa_flash float16 512 unsupported
+sdpa_efficient float16 512 ok
+sdpa_math float16 512 ok
+dense float32 1024 ok
+tiled_64 float32 1024 ok
+tiled_128 float32 1024 ok
+tiled_256 float32 1024 ok
+sdpa_default float32 1024 ok
+sdpa_flash float32 1024 unsupported
+sdpa_efficient float32 1024 ok
+sdpa_math float32 1024 ok
+dense float16 1024 ok
+tiled_64 float16 1024 ok
+tiled_128 float16 1024 ok
+tiled_256 float16 1024 ok
+sdpa_default float16 1024 ok
+sdpa_flash float16 1024 unsupported
+sdpa_efficient float16 1024 ok
+sdpa_math float16 1024 ok
+dense float32 2048 ok
+tiled_64 float32 2048 ok
+tiled_128 float32 2048 ok
+tiled_256 float32 2048 ok
+sdpa_default float32 2048 ok
+sdpa_flash float32 2048 unsupported
+sdpa_efficient float32 2048 ok
+sdpa_math float32 2048 ok
+dense float16 2048 ok
+tiled_64 float16 2048 ok
+tiled_128 float16 2048 ok
+tiled_256 float16 2048 ok
+sdpa_default float16 2048 ok
+sdpa_flash float16 2048 unsupported
+sdpa_efficient float16 2048 ok
+sdpa_math float16 2048 ok
+dense float32 4096 ok
+tiled_64 float32 4096 ok
+tiled_128 float32 4096 ok
+tiled_256 float32 4096 ok
+sdpa_default float32 4096 ok
+sdpa_flash float32 4096 unsupported
+sdpa_efficient float32 4096 ok
+sdpa_math float32 4096 ok
+dense float16 4096 ok
+tiled_64 float16 4096 ok
+tiled_128 float16 4096 ok
+tiled_256 float16 4096 ok
+sdpa_default float16 4096 ok
+sdpa_flash float16 4096 unsupported
+sdpa_efficient float16 4096 ok
+sdpa_math float16 4096 ok
+dense float32 8192 ok
+tiled_64 float32 8192 ok
+tiled_128 float32 8192 ok
+tiled_256 float32 8192 ok
+sdpa_default float32 8192 ok
+sdpa_flash float32 8192 unsupported
+sdpa_efficient float32 8192 ok
+sdpa_math float32 8192 ok
+dense float16 8192 ok
+tiled_64 float16 8192 ok
+tiled_128 float16 8192 ok
+tiled_256 float16 8192 ok
+sdpa_default float16 8192 ok
+sdpa_flash float16 8192 unsupported
+sdpa_efficient float16 8192 ok
+sdpa_math float16 8192 ok
