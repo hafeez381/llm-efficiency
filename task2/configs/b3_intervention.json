@@ -1,0 +1,16 @@
+{
+  "attn": "delta",
+  "K": 16,
+  "regime": "mixed",
+  "seeds": [6304, 6305, 6306],
+  "updates": 4500,
+  "comparator": "linear (ELU+1) trained at K=16 mixed",
+  "motivation": "ELU+1 linear attention stayed at chance (dev 6.1%) at K=16 mixed. The delta rule overwrites the stored value for a key instead of adding to it, targeting associative interference at the same state size.",
+  "decision_rule": "Fixed before training (working doc D11): keep the delta rule unless linear reaches >= 90% dev accuracy at K=16 mixed. Observed 6.1%, so the rule keeps it.",
+  "caveat": "Dense K=16 mixed also stalled in 2 of 3 seeds on dev, so part of the linear failure may be optimization rather than interference.",
+  "state_elements_per_head_per_layer": {"linear": 1056, "delta": 1056, "bytes_per_layer_fp32_4_heads": 16896},
+  "feature_adjustment": "delta has no normaliser z, so its features get one appended constant (33-dim, S is 33 x 32)",
+  "attended_positions": "none stored; recurrent state only",
+  "extra_trainable_parameters": 1032,
+  "selection_rule": "no checkpoint selection: final checkpoint at update 4500"
+}
