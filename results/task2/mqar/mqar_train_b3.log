@@ -1,0 +1,19 @@
+delta_K16_mixed_s6304 500 4.173 dev own 0.015
+delta_K16_mixed_s6304 1000 3.061 dev own 0.063
+delta_K16_mixed_s6304 1500 1.498 dev own 0.505
+delta_K16_mixed_s6304 2000 0.027 dev own 0.996
+delta_K16_mixed_s6304 3000 0.004 dev own 1.0
+delta_K16_mixed_s6304 4500 0.001 dev own 1.0
+delta_K16_mixed_s6305 500 4.121 dev own 0.049
+delta_K16_mixed_s6305 1000 2.958 dev own 0.061
+delta_K16_mixed_s6305 1500 0.296 dev own 0.904
+delta_K16_mixed_s6305 2000 0.009 dev own 0.999
+delta_K16_mixed_s6305 3000 0.002 dev own 1.0
+delta_K16_mixed_s6305 4500 0.001 dev own 1.0
+delta_K16_mixed_s6306 500 4.134 dev own 0.031
+delta_K16_mixed_s6306 1000 2.973 dev own 0.066
+delta_K16_mixed_s6306 1500 0.213 dev own 0.928
+delta_K16_mixed_s6306 2000 0.012 dev own 0.997
+delta_K16_mixed_s6306 3000 0.004 dev own 1.0
+delta_K16_mixed_s6306 4500 0.001 dev own 1.0
+training done
