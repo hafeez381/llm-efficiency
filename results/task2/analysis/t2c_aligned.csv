@@ -1,0 +1,37 @@
+id,method,evidence,output,correct,evidence_retained,kept_fp16
+KV-2048-end-8-00,fp16,IMPORTANT RECORD: access code for CASE-2048-END-8-00 is 33634.,33634,True,,2614
+KV-2048-end-8-00,sink_recent,IMPORTANT RECORD: access code for CASE-2048-END-8-00 is 33634.,33634,True,1.0,773
+KV-2048-end-8-00,question,IMPORTANT RECORD: access code for CASE-2048-END-8-00 is 33634.,33634,True,1.0,773
+KV-2048-end-8-00,int4_tw,IMPORTANT RECORD: access code for CASE-2048-END-8-00 is 33634.,8 parcels  warehouse  warehouse 3 warehouse  warehouse 1 warehouse  warehouse,False,,
+KV-2048-end-8-00,int4_cw,IMPORTANT RECORD: access code for CASE-2048-END-8-00 is 33634.,33634,True,,
+KV-2048-end-8-00,hybrid,IMPORTANT RECORD: access code for CASE-2048-END-8-00 is 33634.,33634,True,1.0,374
+KV-2048-middle-8-00,fp16,IMPORTANT RECORD: access code for CASE-2048-MIDDLE-8-00 is 84561.,84561,True,,2613
+KV-2048-middle-8-00,sink_recent,IMPORTANT RECORD: access code for CASE-2048-MIDDLE-8-00 is 84561.,20488,False,0.0,772
+KV-2048-middle-8-00,question,IMPORTANT RECORD: access code for CASE-2048-MIDDLE-8-00 is 84561.,84561,True,1.0,772
+KV-2048-middle-8-00,int4_tw,IMPORTANT RECORD: access code for CASE-2048-MIDDLE-8-00 is 84561., river river river river river river river river river river river river river river river river,False,,
+KV-2048-middle-8-00,int4_cw,IMPORTANT RECORD: access code for CASE-2048-MIDDLE-8-00 is 84561.,84561,True,,
+KV-2048-middle-8-00,hybrid,IMPORTANT RECORD: access code for CASE-2048-MIDDLE-8-00 is 84561.,16458,False,0.8888888888888888,373
+KV-2048-start-8-00,fp16,IMPORTANT RECORD: access code for CASE-2048-START-8-00 is 67030.,67030,True,,2607
+KV-2048-start-8-00,sink_recent,IMPORTANT RECORD: access code for CASE-2048-START-8-00 is 67030.,74262,False,0.0,766
+KV-2048-start-8-00,question,IMPORTANT RECORD: access code for CASE-2048-START-8-00 is 67030.,67030,True,1.0,766
+KV-2048-start-8-00,int4_tw,IMPORTANT RECORD: access code for CASE-2048-START-8-00 is 67030., warehouse warehouse warehouse  warehouse  parcel  warehouse parcels 8 warehouse  warehouse ,False,,
+KV-2048-start-8-00,int4_cw,IMPORTANT RECORD: access code for CASE-2048-START-8-00 is 67030.,67030,True,,
+KV-2048-start-8-00,hybrid,IMPORTANT RECORD: access code for CASE-2048-START-8-00 is 67030.,67030,True,1.0,367
+KV-4096-end-8-00,fp16,IMPORTANT RECORD: access code for CASE-4096-END-8-00 is 59145.,59145,True,,5201
+KV-4096-end-8-00,sink_recent,IMPORTANT RECORD: access code for CASE-4096-END-8-00 is 59145.,59145,True,1.0,1474
+KV-4096-end-8-00,question,IMPORTANT RECORD: access code for CASE-4096-END-8-00 is 59145.,59145,True,1.0,1474
+KV-4096-end-8-00,int4_tw,IMPORTANT RECORD: access code for CASE-4096-END-8-00 is 59145.,                ,False,,
+KV-4096-end-8-00,int4_cw,IMPORTANT RECORD: access code for CASE-4096-END-8-00 is 59145.,59145,True,,
+KV-4096-end-8-00,hybrid,IMPORTANT RECORD: access code for CASE-4096-END-8-00 is 59145.,59145,True,1.0,721
+KV-4096-middle-8-00,fp16,IMPORTANT RECORD: access code for CASE-4096-MIDDLE-8-00 is 73510.,73510,True,,5209
+KV-4096-middle-8-00,sink_recent,IMPORTANT RECORD: access code for CASE-4096-MIDDLE-8-00 is 73510.,62526,False,0.0,1482
+KV-4096-middle-8-00,question,IMPORTANT RECORD: access code for CASE-4096-MIDDLE-8-00 is 73510.,73510,True,1.0,1482
+KV-4096-middle-8-00,int4_tw,IMPORTANT RECORD: access code for CASE-4096-MIDDLE-8-00 is 73510.,  river  river warehouse  river  river river river river river river river river,False,,
+KV-4096-middle-8-00,int4_cw,IMPORTANT RECORD: access code for CASE-4096-MIDDLE-8-00 is 73510.,73510,True,,
+KV-4096-middle-8-00,hybrid,IMPORTANT RECORD: access code for CASE-4096-MIDDLE-8-00 is 73510.,73510,True,1.0,729
+KV-4096-start-8-00,fp16,IMPORTANT RECORD: access code for CASE-4096-START-8-00 is 21406.,21406,True,,5201
+KV-4096-start-8-00,sink_recent,IMPORTANT RECORD: access code for CASE-4096-START-8-00 is 21406.,15576,False,0.0,1474
+KV-4096-start-8-00,question,IMPORTANT RECORD: access code for CASE-4096-START-8-00 is 21406.,21406,True,1.0,1474
+KV-4096-start-8-00,int4_tw,IMPORTANT RECORD: access code for CASE-4096-START-8-00 is 21406., 6 river   river river  river   river river river river river,False,,
+KV-4096-start-8-00,int4_cw,IMPORTANT RECORD: access code for CASE-4096-START-8-00 is 21406.,21406,True,,
+KV-4096-start-8-00,hybrid,IMPORTANT RECORD: access code for CASE-4096-START-8-00 is 21406.,21406,True,1.0,721
