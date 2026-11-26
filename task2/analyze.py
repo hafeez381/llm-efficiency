@@ -209,11 +209,41 @@ def part_c(res, out):
     write_json(out / "t2c_bootstrap.json", boot)
     lengths = {t: sorted({r["context_tokens"] for r in rows if r["target_tokens"] == t}) for t in (2048, 4096)}
     write_json(out / "t2c_lengths.json", {str(t): [v[0], v[-1]] for t, v in lengths.items() if v})
+    aligned(res, out, by)
     bench = res / "kv" / "bench.json"
     if bench.exists():
         write_csv(out / "t2c_bench.csv", [{**{k: r[k] for k in ("method", "batch", "target_tokens", "L", "serialized_bytes")},
                                           **{k: st.median(r[k]) for k in ("pack_ms", "unpack_ms", "decode_step_ms")}}
                                          for r in read_json(bench)["rows"]])
+
+
+def aligned(res, out, by):
+    """The 6 prompts fixed by ID before any result: evidence span, each method's FP16 selection and output."""
+    path = res / "kv" / "aligned_masks.jsonl"
+    if not path.exists():
+        return
+    recs = sorted(read_jsonl(path), key=lambda r: r["id"])
+    names = [("sink_recent", "Sink + recent"), ("question", "Question-aware"), ("hybrid", "Hybrid FP16 set")]
+    fig, axes = plt.subplots(len(recs), 1, figsize=(5.5, 0.55 * len(recs) + 0.3), squeeze=False)
+    table = []
+    for ax, r in zip(axes[:, 0], recs):
+        L = r["context_tokens"]
+        for row, (m, label) in enumerate(names):
+            idx = np.array(r["kept"][m])
+            ax.vlines(idx, row + 0.1, row + 0.9, lw=0.2, color=f"C{row}")
+        ax.axvspan(r["evidence_tokens"][0], r["evidence_tokens"][-1] + 1, color="red", alpha=0.35, lw=0)
+        ax.set_xlim(0, L); ax.set_ylim(0, 3); ax.invert_yaxis()
+        ax.set_yticks([0.5, 1.5, 2.5], [n for _, n in names], fontsize=5)
+        ax.tick_params(axis="x", labelsize=6)
+        ax.set_title(f"{r['id']} (context {L} tokens)", fontsize=6, pad=2)
+        for m in ("fp16", "sink_recent", "question", "int4_tw", "int4_cw", "hybrid"):
+            x = by[(r["id"], m)]
+            table.append({"id": r["id"], "method": m, "evidence": r["evidence_text"], "output": x["output"], "correct": x["correct"],
+                          "evidence_retained": x["evidence_retained"], "kept_fp16": x["kept_fp16"]})
+    axes[-1, 0].set_xlabel("context position (token index)", fontsize=7)
+    fig.tight_layout(pad=0.3, h_pad=0.2)
+    save(fig, out, "t2c_aligned_masks")
+    write_csv(out / "t2c_aligned.csv", table)
 
 
 def main():
