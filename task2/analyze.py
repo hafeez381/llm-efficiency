@@ -62,8 +62,9 @@ def part_a(res, out):
             a.set_xscale("log", base=2); a.set_yscale("log"); a.set_xlabel("length $L$"); a.set_ylabel(label)
         for a, t in zip(ax, "abcd"):
             tag(a, f"({t})")
-        ax[0].legend(frameon=False, fontsize=5.5)
-        fig.tight_layout(pad=0.4)
+        fig.tight_layout(pad=0.4, rect=(0, 0.12, 1, 1))
+        h, l = ax[0].get_legend_handles_labels()
+        fig.legend(h, l, loc="lower center", ncol=6, frameon=False, fontsize=6)
         save(fig, out, f"t2a_scaling_{dtype}")
 
 
