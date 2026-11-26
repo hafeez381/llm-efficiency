@@ -17,6 +17,7 @@ from task2 import kv_methods as M
 
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 MAX_NEW = 16
+SPLIT_TOL = 0.125     # 8 FP16 spacings at logit magnitude 16; the argmax must also match
 ALIGNED = [f"KV-{n}-{pos}-8-00" for n in (2048, 4096) for pos in ("start", "middle", "end")]
 
 
@@ -115,17 +116,37 @@ def score_context(model, K, V, suffix, return_attn=False):
 
 
 @torch.no_grad()
+def eager_attentions(model, K, V, suffix, L):
+    model.set_attn_implementation("eager")
+    pos = torch.arange(L, L + len(suffix), device=model.device)
+    att = model(input_ids=torch.tensor([suffix], device=model.device), past_key_values=make_cache(K, V), use_cache=True,
+                output_attentions=True, position_ids=pos[None], cache_position=pos).attentions
+    model.set_attn_implementation("sdpa")
+    return att
+
+
+@torch.no_grad()
 def verify_scoring(model, context, suffix):
-    """D13 gate: hooked FP32 attention against the eager implementation's attention weights."""
+    """D13 gate: hooked FP32 attention against the eager implementation, both on an FP32 copy of the weights.
+    (FP16 eager forms QK^T in FP16, where large sink scores can overflow; that count is recorded too.)"""
+    L, dtype = len(context), model.dtype
+    K, V = prefill(model, context)
+    nonfinite_fp16 = sum(int((~torch.isfinite(a)).sum()) for a in eager_attentions(model, K, V, suffix, L))
+    rot = model.model.rotary_emb
+    buffers = {n: getattr(rot, n).clone() for n in ("inv_freq", "original_inv_freq") if hasattr(rot, n)}
+    ids = torch.tensor([context[:64]], device=model.device)
+    before = model(input_ids=ids).logits
+    model.float()
+    for n, v in buffers.items():
+        setattr(rot, n, v.clone())
     K, V = prefill(model, context)
     _, mine = score_context(model, K, V, suffix, return_attn=True)
-    model.set_attn_implementation("eager")
-    cache = make_cache(K, V)
-    ref = model(input_ids=torch.tensor([suffix], device=model.device), past_key_values=cache, use_cache=True, output_attentions=True,
-                position_ids=torch.arange(len(context), len(context) + len(suffix), device=model.device)[None],
-                cache_position=torch.arange(len(context), len(context) + len(suffix), device=model.device)).attentions
-    model.set_attn_implementation("sdpa")
-    return max((a - b.float()).abs().max().item() for a, b in zip(mine, ref))
+    diff = max((a - b.float()).abs().max().item() for a, b in zip(mine, eager_attentions(model, K, V, suffix, L)))
+    model.to(dtype)
+    for n, v in buffers.items():
+        setattr(rot, n, v.clone())
+    check(torch.equal(before, model(input_ids=ids).logits), "FP32 round trip changed the model")
+    return diff, nonfinite_fp16
 
 
 def sync():
@@ -185,6 +206,7 @@ def run_prompt(model, tok, case, nd, shorten=False):
     sync(); t0 = time.perf_counter()
     scores = score_context(model, K, V, suffix)
     sync(); score_ms = (time.perf_counter() - t0) * 1e3
+    check(bool(torch.isfinite(scores).all()), f"non-finite attention scores on {case['id']}")
     K_cpu, V_cpu = [k.cpu() for k in K], [v.cpu() for v in V]
     del K, V
     gold = tok(case["code"], add_special_tokens=False)["input_ids"]
@@ -248,7 +270,13 @@ def validate_reference(model, tok, cs, nd, shorten, out):
         full = model(input_ids=torch.tensor([ids], device=model.device), use_cache=False, logits_to_keep=1).logits[0, -1].float()
         K, V = prefill(model, ids[:boundary])
         got = forward(model, ids[boundary:], make_cache(K, V), boundary)[-1]
-        split.append({"id": case["id"], "max_abs": (full - got).abs().max().item(), "argmax_equal": int(full.argmax()) == int(got.argmax())})
+        split.append({"id": case["id"], "max_abs": (full - got).abs().max().item(), "logit_scale": full.abs().max().item(), "argmax_equal": int(full.argmax()) == int(got.argmax())})
+    ids, boundary, _ = encode(tok, cs[0], True)
+    gate, nonfinite_fp16 = verify_scoring(model, ids[:boundary], ids[boundary:])
+    # Both gates run before the 180-prompt loop so a failure costs minutes, not an hour.
+    print("split max", max(s["max_abs"] for s in split), "scoring diff", gate, "fp16 eager non-finite", nonfinite_fp16, flush=True)
+    check(all(s["argmax_equal"] and s["max_abs"] <= SPLIT_TOL for s in split), f"split prefill differs from full forward: {split}")
+    check(gate <= 1e-3, f"D13 gate: hooked attention differs from eager by {gate}")
     for case in cs:
         ids, boundary, _ = encode(tok, case, shorten)
         gen = model.generate(torch.tensor([ids], device=model.device), max_new_tokens=MAX_NEW, do_sample=False,
@@ -260,14 +288,12 @@ def validate_reference(model, tok, cs, nd, shorten, out):
         gen = [t for t in gen]
         n = len(mine)
         same.append({"id": case["id"], "identical": gen[:n] == mine and (n == MAX_NEW or gen[n] in (tok.eos_token_id, tok.convert_tokens_to_ids("<|im_end|>")))})
-    ids, boundary, _ = encode(tok, cs[0], True)
-    gate = verify_scoring(model, ids[:boundary], ids[boundary:])
     res = {"split_vs_full": split, "full_retention_identical": sum(s["identical"] for s in same), "full_retention_n": len(same),
-           "mismatched": [s["id"] for s in same if not s["identical"]], "scoring_vs_eager_max_abs": gate}
+           "mismatched": [s["id"] for s in same if not s["identical"]], "scoring_vs_eager_max_abs": gate,
+           "fp16_eager_nonfinite": nonfinite_fp16, "split_tolerance": SPLIT_TOL}
     write_json(out / "validation.json", res)
     print("validation", res["full_retention_identical"], "/", res["full_retention_n"], "scoring diff", gate, flush=True)
-    check(all(s["argmax_equal"] and s["max_abs"] <= 5e-2 for s in split), f"split prefill differs from full forward: {split}")
-    check(gate <= 1e-3, f"D13 gate: hooked attention differs from eager by {gate}")
+    check(not res["mismatched"], f"100% retention changed the greedy output on {res['mismatched']}")
 
 
 def main():
