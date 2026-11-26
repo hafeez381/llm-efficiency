@@ -134,6 +134,15 @@ def compress(method, keys, values, scores, nd):
         info.update(bytes=payload + (2 * len(idx) if indexed else 4), kept_fp16=idx)
         return K, V, info
     K, V = [k.clone() for k in keys], [v.clone() for v in values]
+    err = {"K": [0.0, 0.0], "V": [0.0, 0.0]}           # summed squared error and squared norm over quantised entries
+
+    def track(name, x, y):
+        err[name][0] += float(((x.float() - y.float()) ** 2).sum())
+        err[name][1] += float((x.float() ** 2).sum())
+
+    def finish():
+        info["recon_rel"] = {n: (e / max(n2, 1e-30)) ** 0.5 for n, (e, n2) in err.items()}
+
     if method in ("int4_tw", "int4_cw"):
         nq = (L // GROUP) * GROUP
         cw = method == "int4_cw"
@@ -141,9 +150,12 @@ def compress(method, keys, values, scores, nd):
         for i in range(len(K)):
             for store, channelwise in ((K, cw), (V, False)):
                 z = pack(store[i][:, :, :nq], 4, channelwise)
-                store[i][:, :, :nq] = unpack(z)
+                y = unpack(z)
+                track("K" if store is K else "V", store[i][:, :, :nq], y)
+                store[i][:, :, :nq] = y
                 total += packed_nbytes(z) + 2 * store[i][:, :, nq:].numel()
         info.update(bytes=total, append_from=nq, layout=method)
+        finish()
         return K, V, info
     # hybrid
     n16 = hybrid_n16(L, nd, B)
@@ -153,10 +165,14 @@ def compress(method, keys, values, scores, nd):
     total = 2 * len(idx)
     for i in range(len(K)):
         for store, channelwise in ((K, True), (V, False)):
-            z = pack(store[i].index_select(2, low), 2, channelwise)       # gather, then group in position order
-            store[i].index_copy_(2, low, unpack(z))
+            x = store[i].index_select(2, low)                              # gather, then group in position order
+            z = pack(x, 2, channelwise)
+            y = unpack(z)
+            track("K" if store is K else "V", x, y)
+            store[i].index_copy_(2, low, y)
             total += packed_nbytes(z) + 2 * len(idx) * store[i].shape[1] * store[i].shape[3]
     info.update(bytes=total, kept_fp16=idx, int2_positions=int(low.numel()))
+    finish()
     return K, V, info
 
 

@@ -199,6 +199,7 @@ def run_prompt(model, tok, case, nd, shorten=False):
     context, suffix = ids[:boundary], ids[boundary:]
     L = len(context)
     dev = model.device
+    prefill(model, context)                       # warm-up for this shape, so the timed pass is not cold
     sync(); t0 = time.perf_counter()
     K, V = prefill(model, context)
     sync(); prefill_ms = (time.perf_counter() - t0) * 1e3
@@ -247,6 +248,7 @@ def run_prompt(model, tok, case, nd, shorten=False):
             "gold_nll": float(-logp[torch.arange(len(gold)), torch.tensor(gold, device=logp.device)].mean()),
             "kl_first": float(kl(ref[0], first_logp)), "kl_teacher": float(kl(ref[1], logp).mean()),
             "finite": bool(torch.isfinite(first).all()),
+            "recon_rel_K": info.get("recon_rel", {}).get("K"), "recon_rel_V": info.get("recon_rel", {}).get("V"),
             "evidence_retained": None if kept is None or method == "fp16" else len(set(evidence) & set(kept.tolist())) / len(evidence),
             "kept_fp16": None if kept is None else int(len(kept)), "int2_positions": info["int2_positions"],
             "bytes": info["bytes"], "budget": info["budget"], "fp16_bytes": 4 * nd * L, "fraction_of_fp16": info["bytes"] / (4 * nd * L),

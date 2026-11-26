@@ -83,6 +83,8 @@ def test_kv_compress_bytes_and_pack_roundtrip():
         k, v, info = M.compress(method, K, V, scores, nd)
         if method != "fp16":
             assert info["bytes"] <= info["budget"], method
+        if method.startswith("int4") or method == "hybrid":
+            assert 0 < info["recon_rel"]["K"] < 1 and 0 < info["recon_rel"]["V"] < 1
         if method.startswith("int4"):
             assert info["bytes"] == info["budget"]
             assert torch.equal(k[0][:, :, 512:], K[0][:, :, 512:])        # trailing residual stays FP16
