@@ -93,3 +93,12 @@ def test_kv_compress_bytes_and_pack_roundtrip():
             assert torch.equal(M.unpack(M.pack(x, bits, cw)), M.fake(x, bits, cw))
     kept = M.question_aware(scores, 100)
     assert len(kept) == 100 and kept[:8].tolist() == list(range(8)) and kept[-64:].tolist() == list(range(L - 64, L))
+
+
+def test_tiled_stays_finite_when_fp16_scores_would_overflow():
+    g = torch.Generator().manual_seed(0)
+    q, k, v = (torch.randn(1, 1, 48, 64, generator=g) for _ in range(3))
+    q, k, v = (q * 100).half(), (k * 100).half(), v.half()       # |q.k| / sqrt(d) exceeds the FP16 maximum
+    out = A.tiled(q, k, v, 16)
+    assert torch.isfinite(out).all()
+    assert (out.float() - A.dense(q.float(), k.float(), v.float())).abs().max() < 2e-2

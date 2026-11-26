@@ -18,7 +18,7 @@ def dense(q, k, v, key_mask=None):
 
 
 def tiled(q, k, v, tile=128, key_mask=None):
-    """Blockwise exact causal attention with FP32 running max, normaliser and numerator.
+    """Blockwise exact causal attention with FP32 tile scores, running max, normaliser and numerator.
     Never builds the L x L score matrix. Backward is plain autograd, so it stores intermediates."""
     L, d = q.shape[-2], q.shape[-1]
     vf = v.float()
@@ -31,7 +31,8 @@ def tiled(q, k, v, tile=128, key_mask=None):
         o = torch.zeros(qb.shape[:-1] + (v.shape[-1],), device=q.device)
         for j0 in range(0, i1, tile):            # tiles fully above the diagonal are never touched
             j1 = min(j0 + tile, L)
-            s = (qb @ k[..., j0:j1, :].transpose(-1, -2)).float() / math.sqrt(d)
+            # scores in FP32: an FP16 product can overflow before the running max can rescale it
+            s = qb.float() @ k[..., j0:j1, :].float().transpose(-1, -2) / math.sqrt(d)
             if j1 > i0 + 1:                       # tile crosses the diagonal: mask j > i
                 i = torch.arange(i0, i1, device=q.device)[:, None]
                 s = s.masked_fill(torch.arange(j0, j1, device=q.device)[None, :] > i, float("-inf"))
