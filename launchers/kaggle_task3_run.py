@@ -27,6 +27,7 @@ STAGES = {
     "prep": ["task3.course_banks", "task3.banks --what exact_spec"],
     "train_on": [f"task3.distill --method on_policy --seed {s}" for s in (6304, 6305)],
     "train_off": [f"task3.distill --method off_policy --seed {s}" for s in (6304, 6305)],
+    "train": [f"task3.distill --method {m} --seed {s}" for m in ("off_policy", "on_policy") for s in (6304, 6305)],
     "d4": ["task3.bench --gamma 4"],
     "d2c": ["task3.bench --gamma 2", "task3.banks --what students", f"task3.align --course-bank {CB}", "task3.quality"],
 }
