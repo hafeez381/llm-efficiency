@@ -1,0 +1,23 @@
+Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 106161.00 examples/s]
+Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 292496.93 examples/s]
+Loading teacher
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795899286.993045      37 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+teacher 20 / 120
+teacher 40 / 120
+teacher 60 / 120
+teacher 80 / 120
+teacher 100 / 120
+teacher 120 / 120
+Loading original_draft
+original_draft 20 / 120
+original_draft 40 / 120
+original_draft 60 / 120
+original_draft 80 / 120
+original_draft 100 / 120
+original_draft 120 / 120
+Wrote data/prefix_banks/prefix_banks_locked.jsonl.gz (144,872 bytes)
+Model-generated prefixes are fixed for this local lock. Students generate speculative-policy prefixes with their own sampler.
+course banks at /kaggle/working/le/data/course/data/prefix_banks/prefix_banks_locked.jsonl.gz

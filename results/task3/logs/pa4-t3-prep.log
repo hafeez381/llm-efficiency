@@ -1,0 +1,50 @@
+[{"stream_name":"stderr","time":28.688244325,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":28.688306758,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":28.688314887,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":28.688319533,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":28.688324,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":29.002724482,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":29.002762449,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":29.002787891,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":29.010661374,"data":"+ task3.course_banks\n"}
+,{"stream_name":"stdout","time":51.686263869,"data":"\rGenerating train split:   0%|          | 0/7473 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 7473/7473 [00:00\u003c00:00, 106161.00 examples/s]\n"}
+,{"stream_name":"stdout","time":51.691313271,"data":"\rGenerating test split:   0%|          | 0/1319 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 1319/1319 [00:00\u003c00:00, 292496.93 examples/s]\n"}
+,{"stream_name":"stdout","time":51.701361007,"data":"Loading teacher\n"}
+,{"stream_name":"stdout","time":51.886774517,"data":"`torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":66.136220582,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stdout","time":66.136265438,"data":"I0000 00:00:1795899286.993045      37 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":95.321659502,"data":"The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.\n"}
+,{"stream_name":"stdout","time":224.527765959,"data":"teacher 20 / 120\n"}
+,{"stream_name":"stdout","time":341.455471874,"data":"teacher 40 / 120\n"}
+,{"stream_name":"stdout","time":465.06158654,"data":"teacher 60 / 120\n"}
+,{"stream_name":"stdout","time":492.189046562,"data":"teacher 80 / 120\n"}
+,{"stream_name":"stdout","time":515.380420466,"data":"teacher 100 / 120\n"}
+,{"stream_name":"stdout","time":529.807699996,"data":"teacher 120 / 120\n"}
+,{"stream_name":"stdout","time":530.281676249,"data":"Loading original_draft\n"}
+,{"stream_name":"stdout","time":650.06929151,"data":"original_draft 20 / 120\n"}
+,{"stream_name":"stdout","time":760.018531804,"data":"original_draft 40 / 120\n"}
+,{"stream_name":"stdout","time":869.56363054,"data":"original_draft 60 / 120\n"}
+,{"stream_name":"stdout","time":910.357582746,"data":"original_draft 80 / 120\n"}
+,{"stream_name":"stdout","time":941.084092342,"data":"original_draft 100 / 120\n"}
+,{"stream_name":"stdout","time":952.914254049,"data":"original_draft 120 / 120\n"}
+,{"stream_name":"stdout","time":953.56934066,"data":"Wrote data/prefix_banks/prefix_banks_locked.jsonl.gz (144,872 bytes)\n"}
+,{"stream_name":"stdout","time":953.656557972,"data":"Model-generated prefixes are fixed for this local lock. Students generate speculative-policy prefixes with their own sampler.\n"}
+,{"stream_name":"stdout","time":953.656604816,"data":"course banks at /kaggle/working/le/data/course/data/prefix_banks/prefix_banks_locked.jsonl.gz\n"}
+,{"stream_name":"stdout","time":957.944491452,"data":"+ task3.banks --what exact_spec\n"}
+,{"stream_name":"stdout","time":963.988634786,"data":"`torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":967.038401604,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stdout","time":967.038467063,"data":"I0000 00:00:1795900187.895102     150 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":1025.075007653,"data":"real checks 0.078125 1.0 {'one_token_rounds': 34, 'full_accept_with_bonus': 128, 'cap_cut_rounds': 10, 'eos_in_proposal': 0}\n"}
+,{"stream_name":"stdout","time":1184.497257071,"data":"exact_spec 20\n"}
+,{"stream_name":"stdout","time":1333.189123151,"data":"exact_spec 40\n"}
+,{"stream_name":"stdout","time":1476.739505241,"data":"exact_spec 60\n"}
+,{"stream_name":"stdout","time":1498.082843923,"data":"exact_spec 80\n"}
+,{"stream_name":"stdout","time":1522.535105934,"data":"exact_spec 100\n"}
+,{"stream_name":"stdout","time":1539.104996572,"data":"exact_spec 120\n"}
+,{"stream_name":"stderr","time":1543.470725953,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1543.470756418,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1543.669602835,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1543.669625778,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1544.435056496,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1544.922930881,"data":"[NbConvertApp] Writing 286695 bytes to __results__.html\n"}
+]

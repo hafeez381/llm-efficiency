@@ -1,0 +1,57 @@
+{
+  "split_prefill": [
+    {
+      "id": "GSM8K-0000",
+      "max_abs": 0.04296875,
+      "max_logit": 34.4375,
+      "argmax_agree": 1.0
+    },
+    {
+      "id": "GSM8K-0001",
+      "max_abs": 0.046875,
+      "max_logit": 39.53125,
+      "argmax_agree": 1.0
+    },
+    {
+      "id": "GSM8K-0002",
+      "max_abs": 0.0546875,
+      "max_logit": 32.90625,
+      "argmax_agree": 1.0
+    },
+    {
+      "id": "GSM8K-0003",
+      "max_abs": 0.046875,
+      "max_logit": 38.1875,
+      "argmax_agree": 1.0
+    },
+    {
+      "id": "GSM8K-0004",
+      "max_abs": 0.0634765625,
+      "max_logit": 34.96875,
+      "argmax_agree": 1.0
+    },
+    {
+      "id": "GSM8K-0005",
+      "max_abs": 0.0625,
+      "max_logit": 39.59375,
+      "argmax_agree": 1.0
+    },
+    {
+      "id": "GSM8K-0006",
+      "max_abs": 0.046875,
+      "max_logit": 30.09375,
+      "argmax_agree": 1.0
+    },
+    {
+      "id": "GSM8K-0007",
+      "max_abs": 0.078125,
+      "max_logit": 34.6875,
+      "argmax_agree": 1.0
+    }
+  ],
+  "rounds": 204,
+  "one_token_rounds": 34,
+  "full_accept_with_bonus": 128,
+  "cap_cut_rounds": 10,
+  "eos_in_proposal": 0
+}
