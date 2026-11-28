@@ -141,7 +141,8 @@ def generate(target, prompt, max_new, seed, draft=None, gamma=0, eos=(), residua
         st["rounds"] += 1; st["proposed"] += len(props); st["accepted"] += n_acc
         if rounds is not None:
             rounds.append(dict(proposed=len(props), examined=min(len(props), n_acc + (n_acc < len(props))),
-                               accepted=n_acc, emitted=len(emitted), cap_cut=g_eff < gamma and draft is not None))
+                               accepted=n_acc, emitted=len(emitted), cap_cut=g_eff < gamma and draft is not None,
+                               eos_proposed=any(x in eos for x in props)))
         if emitted[-1] in eos:
             st["eos"] = True
             break

@@ -107,7 +107,7 @@ def train(method, seed, out, quota, pool_limit=None, device="cuda"):
     if cuda:
         torch.cuda.reset_peak_memory_stats()
     opt = torch.optim.AdamW(trainable, lr=3e-4, weight_decay=0.01)
-    scaler = torch.amp.GradScaler("cuda", enabled=cuda)
+    scaler = torch.amp.GradScaler("cuda", init_scale=2.0 ** 12, enabled=cuda)
     cost = dict(teacher_generation_s=0.0, teacher_scoring_s=0.0, student_rollout_s=0.0, student_update_s=0.0)
     pool = {}
     if method == "off_policy":                                             # frozen teacher-response collection
@@ -156,7 +156,7 @@ def train(method, seed, out, quota, pool_limit=None, device="cuda"):
             check((kl.double() - hk).abs().max().item() < 1e-4, "step-0 KL differs from the hand computation")
             write_json(out / "kl_hand_check.json", dict(max_abs_diff=(kl.double() - hk).abs().max().item(), n=n))
         check(kl.min().item() > -1e-5, "negative KL")
-        scaler.scale(kl.sum()).backward()
+        scaler.scale(kl.sum() / UPDATE_TOKENS).backward()             # fixed divisor keeps FP16 grads small
         sync(); cost["student_update_s"] += time.perf_counter() - t0
         filled[kind] += n; acc_tokens += n; acc_kl += kl.sum().item(); n_pres += 1
         pres_log.write(json.dumps(dict(i=n_pres, id=pid, kind=kind, rollout_seed=rollout_seed if method == "on_policy" else seed,
@@ -168,7 +168,7 @@ def train(method, seed, out, quota, pool_limit=None, device="cuda"):
             scaler.unscale_(opt)
             for p in trainable:
                 if p.grad is not None:
-                    p.grad /= acc_tokens                                   # normalize by the update's scored tokens
+                    p.grad *= UPDATE_TOKENS / acc_tokens               # = sum of KL / this update's scored tokens (S14)
             gn = torch.nn.utils.clip_grad_norm_(trainable, 1.0).item()
             before = scaler.get_scale()
             scaler.step(opt); scaler.update()

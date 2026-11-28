@@ -51,6 +51,7 @@ def real_checks(target, draft, tok, prompts, out):
             cases["one_token_rounds"] += k["accepted"] == 0 and k["proposed"] > 0
             cases["full_accept_with_bonus"] += k["accepted"] == k["proposed"] > 0 and k["emitted"] == k["proposed"] + 1
             cases["cap_cut_rounds"] += k["cap_cut"]
+            cases["eos_in_proposal"] += k["eos_proposed"]
         rounds += r
     write_json(out, dict(split_prefill=res, rounds=len(rounds), **cases))
     print("real checks", max(r["max_abs"] for r in res), min(r["argmax_agree"] for r in res), cases, flush=True)
