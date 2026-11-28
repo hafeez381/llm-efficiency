@@ -15,12 +15,12 @@ from common.bootstrap import mean_stat, paired
 from common.io import read_json, read_jsonl, write_json
 
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Times", "Times New Roman"], "mathtext.fontset": "stix",
-                     "font.size": 8, "axes.titlesize": 8, "legend.fontsize": 7, "pdf.fonttype": 42})
+                     "font.size": 8, "axes.titlesize": 8, "legend.fontsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8, "pdf.fonttype": 42})
 STYLE = [("o", "-"), ("s", "-"), ("^", "-"), ("D", "-"), ("v", "--"), ("x", "--"), ("P", ":"), ("*", ":")]
 
 
 def tag(ax, t):
-    ax.text(-0.2, 1.03, t, transform=ax.transAxes, fontsize=8)
+    ax.set_title(t, loc="left", fontsize=8)
 
 
 def save(fig, out, name):
@@ -52,19 +52,19 @@ def part_a(res, out):
     write_csv(out / "t2a_operators.csv", rows)
     ops = ["dense", "tiled_64", "tiled_128", "tiled_256", "sdpa_default", "sdpa_math"]
     for dtype in ("float16", "float32"):
-        fig, ax = plt.subplots(1, 4, figsize=(5.5, 1.7))
+        fig, ax = plt.subplots(1, 4, figsize=(5.35, 2.0))
         for a, (key, label) in zip(ax, [("fwd_ms", "forward (ms)"), ("fwdbwd_ms", "forward + backward (ms)"),
-                                        ("fwd_extra_MB", "forward peak (MB)"), ("fwdbwd_extra_MB", "backward peak (MB)")]):
+                                        ("fwd_extra_MB", "forward memory (MB)"), ("fwdbwd_extra_MB", "fwd + bwd memory (MB)")]):
             for op, (m, ls) in zip(ops, STYLE):
                 pts = [(r["L"], r[key]) for r in rows if r["op"] == op and r["dtype"] == dtype and r.get(key)]
                 if pts:
-                    a.plot(*zip(*pts), marker=m, ls=ls, ms=2.5, lw=0.9, label=op.replace("_", " "))
-            a.set_xscale("log", base=2); a.set_yscale("log"); a.set_xlabel("length $L$"); a.set_ylabel(label)
+                    a.plot(*zip(*pts), marker=m, ls=ls, ms=2.5, lw=0.9, label=op.replace("sdpa_", "SDPA ").replace("_", " "))
+            a.set_xscale("log", base=2); a.set_yscale("log"); a.set_xlabel("length $L$ (tokens)"); a.set_ylabel(label)
         for a, t in zip(ax, "abcd"):
             tag(a, f"({t})")
-        fig.tight_layout(pad=0.4, rect=(0, 0.12, 1, 1))
+        fig.tight_layout(pad=0.4, rect=(0, 0.13, 1, 1))
         h, l = ax[0].get_legend_handles_labels()
-        fig.legend(h, l, loc="lower center", ncol=6, frameon=False, fontsize=6)
+        fig.legend(h, l, loc="lower center", ncol=6, frameon=False, fontsize=8, columnspacing=1.0, handlelength=1.5)
         save(fig, out, f"t2a_scaling_{dtype}")
 
 
@@ -111,7 +111,7 @@ def part_b(res, out):
     present = [m for m in MECHS if any(r["attn"] == m[0] and r["regime"] == m[1] for r in runs)]
     ncol = 4
     nrow = -(-len(present) // ncol)
-    fig, axes = plt.subplots(nrow, ncol, figsize=(5.5, 1.5 * nrow), squeeze=False, sharex=True, sharey=True)
+    fig, axes = plt.subplots(nrow, ncol, figsize=(5.35, 1.6 * nrow), squeeze=False, sharex=True, sharey=True)
     for ax, (attn, regime) in zip(axes.flat, present):
         for K, (m, ls) in zip((4, 8, 16), STYLE):
             v = groups.get((attn, regime, K))
@@ -121,7 +121,7 @@ def part_b(res, out):
             acc = np.array([[x["dev"][str(u)][f"K{K}_{regime}"] for u in ups] for x in v])
             ax.plot(ups, 100 * acc.mean(0), marker=m, ls=ls, ms=2.5, lw=0.9, color=f"C{(4, 8, 16).index(K)}", label=f"$K={K}$")
             ax.fill_between(ups, 100 * acc.min(0), 100 * acc.max(0), alpha=0.2, color=f"C{(4, 8, 16).index(K)}", lw=0)
-        ax.set_title(f"{attn}, {regime}")
+        tag(ax, f"({'abcdefgh'[present.index((attn, regime))]})")
         ax.set_ylim(0, 102)
     for ax in list(axes.flat)[len(present):]:
         ax.axis("off")
@@ -133,28 +133,28 @@ def part_b(res, out):
     fig.tight_layout(pad=0.4)
     save(fig, out, "t2b_curves")
 
-    # distance-by-load heatmaps from the mixed test cells, for mechanisms trained on mixed data
+    # distance-by-load heatmaps: rows are the K each model was trained and tested at; "not trained" marks gaps
     bins = ["0-32", "32-64", "64-128", "128-256"]
     shown = [m for m in ("dense", "window", "dilated", "linear", "delta") if sel(attn=m, train_regime="mixed", test_mask=False)]
-    fig, axes = plt.subplots(1, len(shown), figsize=(5.5, 1.7), squeeze=False)
-    for ax, attn in zip(axes[0], shown):
-        trained = sorted({c["train_K"] for c in sel(attn=attn, train_regime="mixed", test_mask=False)})
-        M = np.full((3, 4), np.nan)
+    fig, axes = plt.subplots(1, len(shown), figsize=(5.5, 1.65), squeeze=False, sharey=True)
+    for n, (ax, attn) in enumerate(zip(axes[0], shown)):
+        tag(ax, f"({'abcde'[n]})")
+        M = np.full((4, 3), np.nan)                     # rows: distance bin, columns: K
         for i, K in enumerate((4, 8, 16)):
             for j, b in enumerate(bins):
                 v = [c[f"bin_{b}"] for c in sel(attn=attn, train_regime="mixed", test_mask=False, train_K=K, test_K=K, test_regime="mixed")]
                 if v:
-                    M[i, j] = 100 * st.mean(v)
+                    M[j, i] = 100 * st.mean(v)
         im = ax.imshow(M, vmin=0, vmax=100, cmap="viridis", aspect="auto")
-        for i in range(3):
-            for j in range(4):
-                ax.text(j, i, "--" if np.isnan(M[i, j]) else f"{M[i, j]:.0f}", ha="center", va="center", fontsize=6,
-                        color="white" if np.nan_to_num(M[i, j]) < 60 else "black")
-        ax.set_title(attn)
-        ax.set_xticks(range(4), ["<32", "32-63", "64-127", "128+"], rotation=45, fontsize=6)
-        ax.set_yticks(range(3), [f"{K}" + ("" if K in trained else " (not trained)") for K in (4, 8, 16)] if ax is axes[0][0] else [""] * 3, fontsize=6)
-    axes[0][0].set_ylabel("pairs $K$")
-    fig.colorbar(im, ax=axes[0].tolist(), label="accuracy (%)", fraction=0.025)
+        for j in range(4):
+            for i in range(3):
+                ax.text(i, j, "–" if np.isnan(M[j, i]) else f"{M[j, i]:.0f}", ha="center", va="center", fontsize=8,
+                        color="0.4" if np.isnan(M[j, i]) else ("white" if M[j, i] < 60 else "black"))
+        ax.set_xticks(range(3), ["4", "8", "16"])
+        ax.set_xlabel("pairs $K$")
+    axes[0][0].set_yticks(range(4), ["0-31", "32-63", "64-127", "128+"])
+    axes[0][0].set_ylabel("distance (tokens)")
+    fig.colorbar(im, ax=axes[0].tolist(), label="accuracy (%)", fraction=0.025, pad=0.02)
     save(fig, out, "t2b_heatmap")
 
 
@@ -224,8 +224,8 @@ def aligned(res, out, by):
     if not path.exists():
         return
     recs = sorted(read_jsonl(path), key=lambda r: r["id"])
-    names = [("sink_recent", "Sink + recent"), ("question", "Question-aware"), ("hybrid", "Hybrid FP16 set")]
-    fig, axes = plt.subplots(len(recs), 1, figsize=(5.5, 0.55 * len(recs) + 0.3), squeeze=False)
+    names = [("sink_recent", "sink + recent"), ("question", "question-aware"), ("hybrid", "hybrid FP16")]
+    fig, axes = plt.subplots(len(recs), 1, figsize=(5.35, 0.85 * len(recs) + 0.3), squeeze=False)
     table = []
     for ax, r in zip(axes[:, 0], recs):
         L = r["context_tokens"]
@@ -234,14 +234,13 @@ def aligned(res, out, by):
             ax.vlines(idx, row + 0.1, row + 0.9, lw=0.2, color=f"C{row}")
         ax.axvspan(r["evidence_tokens"][0], r["evidence_tokens"][-1] + 1, color="red", alpha=0.35, lw=0)
         ax.set_xlim(0, L); ax.set_ylim(0, 3); ax.invert_yaxis()
-        ax.set_yticks([0.5, 1.5, 2.5], [n for _, n in names], fontsize=5)
-        ax.tick_params(axis="x", labelsize=6)
-        ax.set_title(f"{r['id']} (context {L} tokens)", fontsize=6, pad=2)
+        ax.set_yticks([0.5, 1.5, 2.5], [n for _, n in names], fontsize=8)
+        tag(ax, f"({'abcdef'[recs.index(r)]})")
         for m in ("fp16", "sink_recent", "question", "int4_tw", "int4_cw", "hybrid"):
             x = by[(r["id"], m)]
             table.append({"id": r["id"], "method": m, "evidence": r["evidence_text"], "output": x["output"], "correct": x["correct"],
                           "evidence_retained": x["evidence_retained"], "kept_fp16": x["kept_fp16"]})
-    axes[-1, 0].set_xlabel("context position (token index)", fontsize=7)
+    axes[-1, 0].set_xlabel("context position (tokens)")
     fig.tight_layout(pad=0.3, h_pad=0.2)
     save(fig, out, "t2c_aligned_masks")
     write_csv(out / "t2c_aligned.csv", table)
