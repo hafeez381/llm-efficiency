@@ -1,0 +1,22 @@
+{
+  "off_policy_6304": {
+    "merge_s": 1.38752581099925,
+    "max_abs_logit_diff": 0.234375,
+    "argmax_agreement": 0.97826087474823
+  },
+  "off_policy_6305": {
+    "merge_s": 1.2717094310000903,
+    "max_abs_logit_diff": 0.1875,
+    "argmax_agreement": 0.98591548204422
+  },
+  "on_policy_6304": {
+    "merge_s": 1.291213487999812,
+    "max_abs_logit_diff": 0.15625,
+    "argmax_agreement": 0.97826087474823
+  },
+  "on_policy_6305": {
+    "merge_s": 1.252277192999827,
+    "max_abs_logit_diff": 0.1826171875,
+    "argmax_agreement": 0.9918032288551331
+  }
+}
