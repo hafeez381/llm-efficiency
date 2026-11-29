@@ -1,0 +1,19 @@
+{
+  "teacher_generation_s": 0.0,
+  "teacher_scoring_s": 38.58479812201131,
+  "student_rollout_s": 2064.050627036987,
+  "student_update_s": 146.02944954299755,
+  "train_wall_s": 2210.598472964,
+  "updates": 146,
+  "skipped_updates": 0,
+  "presentations": 680,
+  "scored": {
+    "math": 30000,
+    "short": 10000
+  },
+  "init_adapter_sha": "8a4fdf01054e38b253c5f98f43f09d95290080e997984885ef7256c950c71c97",
+  "final_adapter_sha": "07b828e7f11c4fc2a29f8747d8b2dfe44a8fdd0bcf727e9355bf49b4eda0a0d9",
+  "trainable_params": 1081344,
+  "total_params": 495114112,
+  "peak_mem_GB": 6.564958208
+}

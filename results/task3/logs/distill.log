@@ -1,0 +1,41 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795903905.321895      36 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+off_policy 6304 100 {'math': 4358, 'short': 1403} 20
+off_policy 6304 200 {'math': 8615, 'short': 2845} 40
+off_policy 6304 300 {'math': 12951, 'short': 4253} 60
+off_policy 6304 400 {'math': 16975, 'short': 5648} 79
+off_policy 6304 500 {'math': 21151, 'short': 7024} 99
+off_policy 6304 600 {'math': 25473, 'short': 8450} 118
+off_policy 6304 700 {'math': 29668, 'short': 9903} 139
+done off_policy 6304 {'teacher_generation_s': 160.02544097400002, 'teacher_scoring_s': 34.878308737, 'student_rollout_s': 0.0, 'student_update_s': 148.20656556999995, 'train_wall_s': 148.86198825500003, 'updates': 141, 'skipped_updates': 0, 'presentations': 711, 'scored': {'math': 30000, 'short': 10000}, 'init_adapter_sha': '2836c433b717553a76a880d24165245f82a08ace7c7cdfee118271335d31ce80', 'final_adapter_sha': '47cc111362a3edcdd9a4140350fe4f69ccee9014ca2672aeec53177e5eccde39', 'trainable_params': 1081344, 'total_params': 495114112, 'peak_mem_GB': 6.411718144}
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795904265.035623     114 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+off_policy 6305 100 {'math': 4685, 'short': 1544} 21
+off_policy 6305 200 {'math': 9265, 'short': 3067} 42
+off_policy 6305 300 {'math': 13311, 'short': 4417} 61
+off_policy 6305 400 {'math': 17482, 'short': 5815} 80
+off_policy 6305 500 {'math': 22018, 'short': 7316} 102
+off_policy 6305 600 {'math': 26751, 'short': 8887} 123
+done off_policy 6305 {'teacher_generation_s': 161.19856777099994, 'teacher_scoring_s': 34.239446987998576, 'student_rollout_s': 0.0, 'student_update_s': 144.80875216399897, 'train_wall_s': 145.45592415700003, 'updates': 139, 'skipped_updates': 0, 'presentations': 686, 'scored': {'math': 30000, 'short': 10000}, 'init_adapter_sha': '8a4fdf01054e38b253c5f98f43f09d95290080e997984885ef7256c950c71c97', 'final_adapter_sha': '05759437beb9f2f307c5c64f1ee2536bce5564682a2a1c57624c929b9328d832', 'trainable_params': 1081344, 'total_params': 495114112, 'peak_mem_GB': 6.566696448}
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795904590.594546     144 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+on_policy 6304 100 {'math': 4334, 'short': 1436} 20
+on_policy 6304 200 {'math': 8750, 'short': 2909} 41
+on_policy 6304 300 {'math': 13415, 'short': 4444} 63
+on_policy 6304 400 {'math': 17773, 'short': 5886} 83
+on_policy 6304 500 {'math': 21805, 'short': 7250} 102
+on_policy 6304 600 {'math': 26311, 'short': 8722} 124
+done on_policy 6304 {'teacher_generation_s': 0.0, 'teacher_scoring_s': 38.26240055200242, 'student_rollout_s': 2072.7645245119998, 'student_update_s': 146.81428686700542, 'train_wall_s': 2220.140052544, 'updates': 143, 'skipped_updates': 0, 'presentations': 679, 'scored': {'math': 30000, 'short': 10000}, 'init_adapter_sha': '2836c433b717553a76a880d24165245f82a08ace7c7cdfee118271335d31ce80', 'final_adapter_sha': 'b873be7ccb3e85934dd8a057eb4490c5a2f664663ef770a8e6fa671ce44d3f0e', 'trainable_params': 1081344, 'total_params': 495114112, 'peak_mem_GB': 6.412301312}
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795906829.658211     174 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+on_policy 6305 100 {'math': 4792, 'short': 1586} 23
+on_policy 6305 200 {'math': 9174, 'short': 3064} 44
+on_policy 6305 300 {'math': 13206, 'short': 4428} 64
+on_policy 6305 400 {'math': 17622, 'short': 5849} 84
+on_policy 6305 500 {'math': 21846, 'short': 7257} 104
+on_policy 6305 600 {'math': 26720, 'short': 8936} 129
+done on_policy 6305 {'teacher_generation_s': 0.0, 'teacher_scoring_s': 38.58479812201131, 'student_rollout_s': 2064.050627036987, 'student_update_s': 146.02944954299755, 'train_wall_s': 2210.598472964, 'updates': 146, 'skipped_updates': 0, 'presentations': 680, 'scored': {'math': 30000, 'short': 10000}, 'init_adapter_sha': '8a4fdf01054e38b253c5f98f43f09d95290080e997984885ef7256c950c71c97', 'final_adapter_sha': '07b828e7f11c4fc2a29f8747d8b2dfe44a8fdd0bcf727e9355bf49b4eda0a0d9', 'trainable_params': 1081344, 'total_params': 495114112, 'peak_mem_GB': 6.564958208}
