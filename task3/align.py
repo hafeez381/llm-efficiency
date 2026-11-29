@@ -72,17 +72,21 @@ def run(bank_dir, course_bank, out, limit=None):
         w = csv.writer(f); w.writerow(["bank", "prompt_id", "domain", "position", "bin", "draft", "fkl", "rkl", "tv", "agree"]); w.writerows(rows)
     write_json(out / "disagreements.json", top)
     # Consistency: teacher bank vs exact-speculative bank on the same prompts, paired over prompts.
-    both = sorted(p for (b, p) in nll if b == "teacher" and ("exact_spec_original_gamma4", p) in nll)
-    a = [nll[("teacher", p)] for p in both]; b = [nll[("exact_spec_original_gamma4", p)] for p in both]
-    cons = dict(n_prompts=len(both), target_nll=paired(mean_stat(b), mean_stat(a), len(both)))
+    cons, spec = {}, "exact_spec_original_gamma4"
     per = {}
     for bank, pid, dom, pos, bn, d, fkl, rkl, tv, ag in rows:
-        if bank in ("teacher", "exact_spec_original_gamma4") and pos <= 64:
+        if pos <= 64:
             per.setdefault((d, bank, pid), []).append(1 - tv)
-    for d in DRAFTS:
-        x = [sum(per[(d, "teacher", p)]) / len(per[(d, "teacher", p)]) for p in both]
-        y = [sum(per[(d, "exact_spec_original_gamma4", p)]) / len(per[(d, "exact_spec_original_gamma4", p)]) for p in both]
-        cons[f"one_minus_tv_{d}"] = paired(mean_stat(y), mean_stat(x), len(both))
+    for ref in ("teacher", "teacher_pure_t1"):           # exact-speculative minus target-only, paired by prompt
+        both = sorted(p for (b, p) in nll if b == ref and (spec, p) in nll)
+        if not both:
+            continue
+        c = dict(n_prompts=len(both), target_nll=paired(mean_stat([nll[(spec, p)] for p in both]),
+                                                        mean_stat([nll[(ref, p)] for p in both]), len(both)))
+        for d in DRAFTS:
+            m = lambda b: [sum(per[(d, b, p)]) / len(per[(d, b, p)]) for p in both]
+            c[f"one_minus_tv_{d}"] = paired(mean_stat(m(spec)), mean_stat(m(ref)), len(both))
+        cons[ref] = c
     write_json(out / "consistency.json", cons)
     print("consistency", json.dumps(cons)[:400], flush=True)
 

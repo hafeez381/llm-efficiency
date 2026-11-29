@@ -74,6 +74,22 @@ def exact_spec_bank(out, limit=None):
     write_json(out / "bank_exact_spec_meta.json", dict(seconds=time.perf_counter() - t0, prompts=len(prompts)))
 
 
+def teacher_pure_bank(out, limit=None):
+    """The target alone through our sampler (gamma 0) at the course's teacher seeds: pure temperature-1 sampling.
+
+    The course bank goes through HF generate, which also applies the checkpoint's default repetition penalty (1.1).
+    """
+    tok = load_tokenizer()
+    prompts = eval_prompts()[:limit]
+    target = load_model(TARGET)
+    rows = []
+    for j, x in enumerate(prompts):
+        seed = 6304 + 10007 * j
+        seq, _ = generate(HFLM(target), chat_ids(tok, x["prompt"]), 192, seed, eos=EOS, cuda=True)
+        rows += rows_for(x["id"], x["domain"], "teacher_pure_t1", seq, seed, "target via our sampler, gamma 0")
+    save(out / "bank_teacher_pure.jsonl.gz", rows)
+
+
 def student_banks(out, limit=None):
     tok = load_tokenizer()
     prompts = eval_prompts()[:limit]
@@ -95,12 +111,12 @@ def student_banks(out, limit=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--what", choices=["exact_spec", "students"], required=True)
+    ap.add_argument("--what", choices=["exact_spec", "students", "teacher_pure"], required=True)
     ap.add_argument("--out", default="results/task3/banks")
     ap.add_argument("--limit", type=int)
     a = ap.parse_args()
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    exact_spec_bank(out, a.limit) if a.what == "exact_spec" else student_banks(out, a.limit)
+    {"exact_spec": exact_spec_bank, "students": student_banks, "teacher_pure": teacher_pure_bank}[a.what](out, a.limit)
 
 
 if __name__ == "__main__":

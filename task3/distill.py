@@ -50,7 +50,7 @@ def batch_generate(model, tok, items, seed, batch=32, caps=CAP):
             ids = torch.tensor([[EOS[1]] * (L - len(x["ids"])) + x["ids"] for x in chunk], device=model.device)
             mask = torch.tensor([[0] * (L - len(x["ids"])) + [1] * len(x["ids"]) for x in chunk], device=model.device)
             gen = model.generate(input_ids=ids, attention_mask=mask, max_new_tokens=caps[kind], do_sample=True,
-                                 temperature=1.0, top_p=1.0, top_k=0, pad_token_id=EOS[1])
+                                 temperature=1.0, top_p=1.0, top_k=0, repetition_penalty=1.0, pad_token_id=EOS[1])
             for x, row in zip(chunk, gen[:, L:].tolist()):
                 out[x["id"]] = cut_at_eos(row)
     return out
@@ -136,7 +136,7 @@ def train(method, seed, out, quota, pool_limit=None, device="cuda"):
             with torch.no_grad():
                 ids = torch.tensor([x["ids"]], device=device)
                 g = student.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=CAP[kind],
-                                     do_sample=True, temperature=1.0, top_p=1.0, top_k=0, pad_token_id=EOS[1])
+                                     do_sample=True, temperature=1.0, top_p=1.0, top_k=0, repetition_penalty=1.0, pad_token_id=EOS[1])
             resp, term = cut_at_eos(g[0, len(x["ids"]):].tolist())
             sync(); cost["student_rollout_s"] += time.perf_counter() - t0
         n = min(len(resp), quota[kind] - filled[kind])
