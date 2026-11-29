@@ -1,10 +1,7 @@
-`torch_dtype` is deprecated! Use `dtype` instead!
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1795900187.895102     150 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
-real checks 0.078125 1.0 {'one_token_rounds': 34, 'full_accept_with_bonus': 128, 'cap_cut_rounds': 10, 'eos_in_proposal': 0}
-exact_spec 20
-exact_spec 40
-exact_spec 60
-exact_spec 80
-exact_spec 100
-exact_spec 120
+I0000 00:00:1795919848.362058     133 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+`torch_dtype` is deprecated! Use `dtype` instead!
+student bank off_policy_6304 3936
+student bank off_policy_6305 3763
+student bank on_policy_6304 4028
+student bank on_policy_6305 4023
