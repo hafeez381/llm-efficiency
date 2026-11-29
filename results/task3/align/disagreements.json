@@ -1,0 +1,1682 @@
+[
+  {
+    "prompt_id": "GSM8K-0000",
+    "position": 21,
+    "model": "target",
+    "prefix": "To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need",
+    "top5": [
+      [
+        " to",
+        1.0
+      ],
+      [
+        " follow",
+        0.0
+      ],
+      [
+        " break",
+        0.0
+      ],
+      [
+        " step",
+        0.0
+      ],
+      [
+        " a",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0000",
+    "position": 21,
+    "model": "original",
+    "prefix": "To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need",
+    "top5": [
+      [
+        " to",
+        1.0
+      ],
+      [
+        " first",
+        0.0
+      ],
+      [
+        " more",
+        0.0
+      ],
+      [
+        " a",
+        0.0
+      ],
+      [
+        " the",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0000",
+    "position": 21,
+    "model": "target",
+    "prefix": "To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need",
+    "top5": [
+      [
+        " to",
+        1.0
+      ],
+      [
+        " follow",
+        0.0
+      ],
+      [
+        " break",
+        0.0
+      ],
+      [
+        " step",
+        0.0
+      ],
+      [
+        " a",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0000",
+    "position": 21,
+    "model": "off_policy_6304",
+    "prefix": "To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need",
+    "top5": [
+      [
+        " to",
+        1.0
+      ],
+      [
+        " first",
+        0.0
+      ],
+      [
+        " the",
+        0.0
+      ],
+      [
+        " a",
+        0.0
+      ],
+      [
+        " follow",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0000",
+    "position": 21,
+    "model": "target",
+    "prefix": "To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need",
+    "top5": [
+      [
+        " to",
+        1.0
+      ],
+      [
+        " follow",
+        0.0
+      ],
+      [
+        " break",
+        0.0
+      ],
+      [
+        " step",
+        0.0
+      ],
+      [
+        " a",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0000",
+    "position": 21,
+    "model": "off_policy_6305",
+    "prefix": "To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need",
+    "top5": [
+      [
+        " to",
+        1.0
+      ],
+      [
+        " first",
+        0.0
+      ],
+      [
+        " follow",
+        0.0
+      ],
+      [
+        " more",
+        0.0
+      ],
+      [
+        " the",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0000",
+    "position": 21,
+    "model": "target",
+    "prefix": "To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need",
+    "top5": [
+      [
+        " to",
+        1.0
+      ],
+      [
+        " follow",
+        0.0
+      ],
+      [
+        " break",
+        0.0
+      ],
+      [
+        " step",
+        0.0
+      ],
+      [
+        " a",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0000",
+    "position": 21,
+    "model": "on_policy_6304",
+    "prefix": "To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need",
+    "top5": [
+      [
+        " to",
+        1.0
+      ],
+      [
+        " first",
+        0.0
+      ],
+      [
+        " the",
+        0.0
+      ],
+      [
+        " follow",
+        0.0
+      ],
+      [
+        " a",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0000",
+    "position": 21,
+    "model": "target",
+    "prefix": "To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need",
+    "top5": [
+      [
+        " to",
+        1.0
+      ],
+      [
+        " follow",
+        0.0
+      ],
+      [
+        " break",
+        0.0
+      ],
+      [
+        " step",
+        0.0
+      ],
+      [
+        " a",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0000",
+    "position": 21,
+    "model": "on_policy_6305",
+    "prefix": "To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need",
+    "top5": [
+      [
+        " to",
+        1.0
+      ],
+      [
+        " first",
+        0.0
+      ],
+      [
+        " follow",
+        0.0
+      ],
+      [
+        " the",
+        0.0
+      ],
+      [
+        " a",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0001",
+    "position": 20,
+    "model": "target",
+    "prefix": "To determine the speed Marissa needs to maintain to achieve an average speed of 4 miles per",
+    "top5": [
+      [
+        " hour",
+        1.0
+      ],
+      [
+        " hours",
+        0.0
+      ],
+      [
+        "hour",
+        0.0
+      ],
+      [
+        " ",
+        0.0
+      ],
+      [
+        " hourly",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0001",
+    "position": 20,
+    "model": "original",
+    "prefix": "To determine the speed Marissa needs to maintain to achieve an average speed of 4 miles per",
+    "top5": [
+      [
+        " hour",
+        1.0
+      ],
+      [
+        "hour",
+        0.0
+      ],
+      [
+        " hours",
+        0.0
+      ],
+      [
+        "-hour",
+        0.0
+      ],
+      [
+        "\u5c0f\u65f6",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0001",
+    "position": 20,
+    "model": "target",
+    "prefix": "To determine the speed Marissa needs to maintain to achieve an average speed of 4 miles per",
+    "top5": [
+      [
+        " hour",
+        1.0
+      ],
+      [
+        " hours",
+        0.0
+      ],
+      [
+        "hour",
+        0.0
+      ],
+      [
+        " ",
+        0.0
+      ],
+      [
+        " hourly",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0001",
+    "position": 20,
+    "model": "off_policy_6304",
+    "prefix": "To determine the speed Marissa needs to maintain to achieve an average speed of 4 miles per",
+    "top5": [
+      [
+        " hour",
+        1.0
+      ],
+      [
+        " hours",
+        0.0
+      ],
+      [
+        "hour",
+        0.0
+      ],
+      [
+        " ",
+        0.0
+      ],
+      [
+        "\u5c0f\u65f6",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0001",
+    "position": 20,
+    "model": "target",
+    "prefix": "To determine the speed Marissa needs to maintain to achieve an average speed of 4 miles per",
+    "top5": [
+      [
+        " hour",
+        1.0
+      ],
+      [
+        " hours",
+        0.0
+      ],
+      [
+        "hour",
+        0.0
+      ],
+      [
+        " ",
+        0.0
+      ],
+      [
+        " hourly",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0001",
+    "position": 20,
+    "model": "off_policy_6305",
+    "prefix": "To determine the speed Marissa needs to maintain to achieve an average speed of 4 miles per",
+    "top5": [
+      [
+        " hour",
+        1.0
+      ],
+      [
+        " hours",
+        0.0
+      ],
+      [
+        "hour",
+        0.0
+      ],
+      [
+        "-hour",
+        0.0
+      ],
+      [
+        "\u5c0f\u65f6",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0001",
+    "position": 20,
+    "model": "target",
+    "prefix": "To determine the speed Marissa needs to maintain to achieve an average speed of 4 miles per",
+    "top5": [
+      [
+        " hour",
+        1.0
+      ],
+      [
+        " hours",
+        0.0
+      ],
+      [
+        "hour",
+        0.0
+      ],
+      [
+        " ",
+        0.0
+      ],
+      [
+        " hourly",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0001",
+    "position": 20,
+    "model": "on_policy_6304",
+    "prefix": "To determine the speed Marissa needs to maintain to achieve an average speed of 4 miles per",
+    "top5": [
+      [
+        " hour",
+        1.0
+      ],
+      [
+        " hours",
+        0.0
+      ],
+      [
+        " ",
+        0.0
+      ],
+      [
+        " gallon",
+        0.0
+      ],
+      [
+        "hour",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0001",
+    "position": 20,
+    "model": "target",
+    "prefix": "To determine the speed Marissa needs to maintain to achieve an average speed of 4 miles per",
+    "top5": [
+      [
+        " hour",
+        1.0
+      ],
+      [
+        " hours",
+        0.0
+      ],
+      [
+        "hour",
+        0.0
+      ],
+      [
+        " ",
+        0.0
+      ],
+      [
+        " hourly",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0001",
+    "position": 20,
+    "model": "on_policy_6305",
+    "prefix": "To determine the speed Marissa needs to maintain to achieve an average speed of 4 miles per",
+    "top5": [
+      [
+        " hour",
+        1.0
+      ],
+      [
+        " ",
+        0.0
+      ],
+      [
+        " hours",
+        0.0
+      ],
+      [
+        " gallon",
+        0.0
+      ],
+      [
+        " minute",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0000",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "May",
+        1.0
+      ],
+      [
+        "March",
+        0.0
+      ],
+      [
+        "April",
+        0.0
+      ],
+      [
+        "The",
+        0.0
+      ],
+      [
+        "\u4e94\u6708",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0000",
+    "position": 1,
+    "model": "original",
+    "prefix": "",
+    "top5": [
+      [
+        "May",
+        0.9449
+      ],
+      [
+        "0",
+        0.0277
+      ],
+      [
+        "April",
+        0.0088
+      ],
+      [
+        "may",
+        0.0051
+      ],
+      [
+        "June",
+        0.0025
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0000",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "May",
+        1.0
+      ],
+      [
+        "March",
+        0.0
+      ],
+      [
+        "April",
+        0.0
+      ],
+      [
+        "The",
+        0.0
+      ],
+      [
+        "\u4e94\u6708",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0000",
+    "position": 1,
+    "model": "off_policy_6304",
+    "prefix": "",
+    "top5": [
+      [
+        "May",
+        0.9946
+      ],
+      [
+        "may",
+        0.0017
+      ],
+      [
+        "April",
+        0.0013
+      ],
+      [
+        "June",
+        0.0006
+      ],
+      [
+        "\u4e94\u6708",
+        0.0004
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0000",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "May",
+        1.0
+      ],
+      [
+        "March",
+        0.0
+      ],
+      [
+        "April",
+        0.0
+      ],
+      [
+        "The",
+        0.0
+      ],
+      [
+        "\u4e94\u6708",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0000",
+    "position": 1,
+    "model": "off_policy_6305",
+    "prefix": "",
+    "top5": [
+      [
+        "May",
+        0.9943
+      ],
+      [
+        "may",
+        0.0019
+      ],
+      [
+        "April",
+        0.0013
+      ],
+      [
+        "June",
+        0.0007
+      ],
+      [
+        "0",
+        0.0003
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0000",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "May",
+        1.0
+      ],
+      [
+        "March",
+        0.0
+      ],
+      [
+        "April",
+        0.0
+      ],
+      [
+        "The",
+        0.0
+      ],
+      [
+        "\u4e94\u6708",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0000",
+    "position": 1,
+    "model": "on_policy_6304",
+    "prefix": "",
+    "top5": [
+      [
+        "May",
+        0.9944
+      ],
+      [
+        "may",
+        0.0018
+      ],
+      [
+        "April",
+        0.0013
+      ],
+      [
+        "June",
+        0.0006
+      ],
+      [
+        "5",
+        0.0003
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0000",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "May",
+        1.0
+      ],
+      [
+        "March",
+        0.0
+      ],
+      [
+        "April",
+        0.0
+      ],
+      [
+        "The",
+        0.0
+      ],
+      [
+        "\u4e94\u6708",
+        0.0
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0000",
+    "position": 1,
+    "model": "on_policy_6305",
+    "prefix": "",
+    "top5": [
+      [
+        "May",
+        0.9923
+      ],
+      [
+        "may",
+        0.0041
+      ],
+      [
+        "April",
+        0.0012
+      ],
+      [
+        "June",
+        0.0007
+      ],
+      [
+        "\u4e94\u6708",
+        0.0003
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0001",
+    "position": 19,
+    "model": "target",
+    "prefix": "The number of crates purchased is given as \"888\" in your message. Since",
+    "top5": [
+      [
+        " the",
+        0.2607
+      ],
+      [
+        " this",
+        0.2195
+      ],
+      [
+        " ",
+        0.1968
+      ],
+      [
+        " you",
+        0.182
+      ],
+      [
+        " \"",
+        0.082
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0001",
+    "position": 19,
+    "model": "original",
+    "prefix": "The number of crates purchased is given as \"888\" in your message. Since",
+    "top5": [
+      [
+        " the",
+        0.3352
+      ],
+      [
+        " this",
+        0.2304
+      ],
+      [
+        " there",
+        0.1123
+      ],
+      [
+        " you",
+        0.0976
+      ],
+      [
+        " \"",
+        0.0556
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0001",
+    "position": 19,
+    "model": "target",
+    "prefix": "The number of crates purchased is given as \"888\" in your message. Since",
+    "top5": [
+      [
+        " the",
+        0.2607
+      ],
+      [
+        " this",
+        0.2195
+      ],
+      [
+        " ",
+        0.1968
+      ],
+      [
+        " you",
+        0.182
+      ],
+      [
+        " \"",
+        0.082
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0001",
+    "position": 19,
+    "model": "off_policy_6304",
+    "prefix": "The number of crates purchased is given as \"888\" in your message. Since",
+    "top5": [
+      [
+        " this",
+        0.349
+      ],
+      [
+        " the",
+        0.3129
+      ],
+      [
+        " you",
+        0.1098
+      ],
+      [
+        " ",
+        0.1
+      ],
+      [
+        " \"",
+        0.0444
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0001",
+    "position": 19,
+    "model": "target",
+    "prefix": "The number of crates purchased is given as \"888\" in your message. Since",
+    "top5": [
+      [
+        " the",
+        0.2607
+      ],
+      [
+        " this",
+        0.2195
+      ],
+      [
+        " ",
+        0.1968
+      ],
+      [
+        " you",
+        0.182
+      ],
+      [
+        " \"",
+        0.082
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0001",
+    "position": 19,
+    "model": "off_policy_6305",
+    "prefix": "The number of crates purchased is given as \"888\" in your message. Since",
+    "top5": [
+      [
+        " this",
+        0.3457
+      ],
+      [
+        " the",
+        0.2911
+      ],
+      [
+        " ",
+        0.1558
+      ],
+      [
+        " \"",
+        0.0601
+      ],
+      [
+        " you",
+        0.0591
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0001",
+    "position": 19,
+    "model": "target",
+    "prefix": "The number of crates purchased is given as \"888\" in your message. Since",
+    "top5": [
+      [
+        " the",
+        0.2607
+      ],
+      [
+        " this",
+        0.2195
+      ],
+      [
+        " ",
+        0.1968
+      ],
+      [
+        " you",
+        0.182
+      ],
+      [
+        " \"",
+        0.082
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0001",
+    "position": 19,
+    "model": "on_policy_6304",
+    "prefix": "The number of crates purchased is given as \"888\" in your message. Since",
+    "top5": [
+      [
+        " the",
+        0.3919
+      ],
+      [
+        " this",
+        0.2233
+      ],
+      [
+        " ",
+        0.1376
+      ],
+      [
+        " you",
+        0.065
+      ],
+      [
+        " \"",
+        0.0565
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0001",
+    "position": 19,
+    "model": "target",
+    "prefix": "The number of crates purchased is given as \"888\" in your message. Since",
+    "top5": [
+      [
+        " the",
+        0.2607
+      ],
+      [
+        " this",
+        0.2195
+      ],
+      [
+        " ",
+        0.1968
+      ],
+      [
+        " you",
+        0.182
+      ],
+      [
+        " \"",
+        0.082
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0001",
+    "position": 19,
+    "model": "on_policy_6305",
+    "prefix": "The number of crates purchased is given as \"888\" in your message. Since",
+    "top5": [
+      [
+        " the",
+        0.3206
+      ],
+      [
+        " this",
+        0.3206
+      ],
+      [
+        " ",
+        0.1179
+      ],
+      [
+        " you",
+        0.0836
+      ],
+      [
+        " it",
+        0.0448
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "October",
+        0.9984
+      ],
+      [
+        "The",
+        0.001
+      ],
+      [
+        "November",
+        0.0003
+      ],
+      [
+        "Oct",
+        0.0001
+      ],
+      [
+        "December",
+        0.0001
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "position": 1,
+    "model": "original",
+    "prefix": "",
+    "top5": [
+      [
+        "October",
+        0.9828
+      ],
+      [
+        "November",
+        0.0063
+      ],
+      [
+        "September",
+        0.0046
+      ],
+      [
+        "The",
+        0.003
+      ],
+      [
+        "December",
+        0.001
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "October",
+        0.9984
+      ],
+      [
+        "The",
+        0.001
+      ],
+      [
+        "November",
+        0.0003
+      ],
+      [
+        "Oct",
+        0.0001
+      ],
+      [
+        "December",
+        0.0001
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "position": 1,
+    "model": "off_policy_6304",
+    "prefix": "",
+    "top5": [
+      [
+        "October",
+        0.9841
+      ],
+      [
+        "November",
+        0.0075
+      ],
+      [
+        "September",
+        0.0028
+      ],
+      [
+        "The",
+        0.0024
+      ],
+      [
+        "December",
+        0.0012
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "October",
+        0.9984
+      ],
+      [
+        "The",
+        0.001
+      ],
+      [
+        "November",
+        0.0003
+      ],
+      [
+        "Oct",
+        0.0001
+      ],
+      [
+        "December",
+        0.0001
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "position": 1,
+    "model": "off_policy_6305",
+    "prefix": "",
+    "top5": [
+      [
+        "October",
+        0.9743
+      ],
+      [
+        "November",
+        0.0165
+      ],
+      [
+        "September",
+        0.0038
+      ],
+      [
+        "December",
+        0.0023
+      ],
+      [
+        "The",
+        0.0011
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "October",
+        0.9984
+      ],
+      [
+        "The",
+        0.001
+      ],
+      [
+        "November",
+        0.0003
+      ],
+      [
+        "Oct",
+        0.0001
+      ],
+      [
+        "December",
+        0.0001
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "position": 1,
+    "model": "on_policy_6304",
+    "prefix": "",
+    "top5": [
+      [
+        "October",
+        0.9698
+      ],
+      [
+        "November",
+        0.0116
+      ],
+      [
+        "The",
+        0.0071
+      ],
+      [
+        "December",
+        0.0044
+      ],
+      [
+        "September",
+        0.0029
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "October",
+        0.9984
+      ],
+      [
+        "The",
+        0.001
+      ],
+      [
+        "November",
+        0.0003
+      ],
+      [
+        "Oct",
+        0.0001
+      ],
+      [
+        "December",
+        0.0001
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "position": 1,
+    "model": "on_policy_6305",
+    "prefix": "",
+    "top5": [
+      [
+        "October",
+        0.9703
+      ],
+      [
+        "November",
+        0.0126
+      ],
+      [
+        "The",
+        0.0061
+      ],
+      [
+        "September",
+        0.0045
+      ],
+      [
+        "December",
+        0.0025
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0001",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "9",
+        0.9963
+      ],
+      [
+        "`",
+        0.0012
+      ],
+      [
+        "Digits",
+        0.001
+      ],
+      [
+        "4",
+        0.0003
+      ],
+      [
+        "```",
+        0.0003
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0001",
+    "position": 1,
+    "model": "original",
+    "prefix": "",
+    "top5": [
+      [
+        "9",
+        0.9375
+      ],
+      [
+        "The",
+        0.0149
+      ],
+      [
+        "0",
+        0.0114
+      ],
+      [
+        "There",
+        0.0106
+      ],
+      [
+        "1",
+        0.0064
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0001",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "9",
+        0.9963
+      ],
+      [
+        "`",
+        0.0012
+      ],
+      [
+        "Digits",
+        0.001
+      ],
+      [
+        "4",
+        0.0003
+      ],
+      [
+        "```",
+        0.0003
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0001",
+    "position": 1,
+    "model": "off_policy_6304",
+    "prefix": "",
+    "top5": [
+      [
+        "9",
+        0.8412
+      ],
+      [
+        "The",
+        0.0691
+      ],
+      [
+        "There",
+        0.0175
+      ],
+      [
+        "count",
+        0.0118
+      ],
+      [
+        "4",
+        0.0113
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0001",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "9",
+        0.9963
+      ],
+      [
+        "`",
+        0.0012
+      ],
+      [
+        "Digits",
+        0.001
+      ],
+      [
+        "4",
+        0.0003
+      ],
+      [
+        "```",
+        0.0003
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0001",
+    "position": 1,
+    "model": "off_policy_6305",
+    "prefix": "",
+    "top5": [
+      [
+        "9",
+        0.8517
+      ],
+      [
+        "The",
+        0.0678
+      ],
+      [
+        "There",
+        0.0154
+      ],
+      [
+        "Count",
+        0.0133
+      ],
+      [
+        "4",
+        0.0083
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0001",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "9",
+        0.9963
+      ],
+      [
+        "`",
+        0.0012
+      ],
+      [
+        "Digits",
+        0.001
+      ],
+      [
+        "4",
+        0.0003
+      ],
+      [
+        "```",
+        0.0003
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0001",
+    "position": 1,
+    "model": "on_policy_6304",
+    "prefix": "",
+    "top5": [
+      [
+        "9",
+        0.8361
+      ],
+      [
+        "The",
+        0.0868
+      ],
+      [
+        "4",
+        0.0121
+      ],
+      [
+        "There",
+        0.011
+      ],
+      [
+        "1",
+        0.009
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0001",
+    "position": 1,
+    "model": "target",
+    "prefix": "",
+    "top5": [
+      [
+        "9",
+        0.9963
+      ],
+      [
+        "`",
+        0.0012
+      ],
+      [
+        "Digits",
+        0.001
+      ],
+      [
+        "4",
+        0.0003
+      ],
+      [
+        "```",
+        0.0003
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0001",
+    "position": 1,
+    "model": "on_policy_6305",
+    "prefix": "",
+    "top5": [
+      [
+        "9",
+        0.7679
+      ],
+      [
+        "The",
+        0.1141
+      ],
+      [
+        "There",
+        0.0251
+      ],
+      [
+        "1",
+        0.0134
+      ],
+      [
+        "4",
+        0.0124
+      ]
+    ]
+  }
+]
