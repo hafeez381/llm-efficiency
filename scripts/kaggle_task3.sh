@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Bundle Task 3 code + course data as the private dataset abdul381/pa4-t3-code and push one stage kernel.
-#   scripts/kaggle_task3.sh smoke|prep|train|train_on|train_off|d4|d2c|align [prev_results_dir]
+#   scripts/kaggle_task3.sh smoke|prep|train|train_on|train_off|d4|d2c|align|pure [prev_results_dir]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 STAGE=$1; PREV=${2:-}
