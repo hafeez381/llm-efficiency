@@ -1,0 +1,20 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795920680.556054      37 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+aligned 50 / 840
+aligned 100 / 840
+aligned 150 / 840
+aligned 200 / 840
+aligned 250 / 840
+aligned 300 / 840
+aligned 350 / 840
+aligned 400 / 840
+aligned 450 / 840
+aligned 500 / 840
+aligned 550 / 840
+aligned 600 / 840
+aligned 650 / 840
+aligned 700 / 840
+aligned 750 / 840
+aligned 800 / 840
+consistency {"n_prompts": 120, "target_nll": {"diff": -0.5148545311138302, "ci95": [-0.7435837915629504, -0.3303288432841994], "resamples": 10000, "seed": 6304, "n_units": 120}, "one_minus_tv_original": {"diff": 0.010376408044337038, "ci95": [-0.001644752606699956, 0.022588593562256613], "resamples": 10000, "seed": 6304, "n_units": 120}, "one_minus_tv_off_policy_6304": {"diff": 0.01620372363653899, "ci95": [0
