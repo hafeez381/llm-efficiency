@@ -5,7 +5,7 @@ import glob, os, shutil, subprocess, sys
 src = os.path.dirname(glob.glob("/kaggle/input/**/task3/specdec.py", recursive=True)[0])
 shutil.copytree(os.path.dirname(src), "/kaggle/working/le", dirs_exist_ok=True)
 os.chdir("/kaggle/working/le")
-for f in glob.glob("data/course/**/*.gz.bin", recursive=True):   # course files travel as *.gz.bin
+for f in glob.glob("**/*.gz.bin", recursive=True):               # .gz files travel as *.gz.bin
     os.rename(f, f[:-4])
 os.environ["CODE_SHA"] = open("CODE_SHA").read().strip()
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==4.57.1", "huggingface_hub==0.36.2", "peft==0.17.1"], check=True)
@@ -29,6 +29,7 @@ STAGES = {
     "train_off": [f"task3.distill --method off_policy --seed {s}" for s in (6304, 6305)],
     "train": [f"task3.distill --method {m} --seed {s}" for m in ("off_policy", "on_policy") for s in (6304, 6305)],
     "d4": ["task3.bench --gamma 4"],
+    "align": [f"task3.align --course-bank {CB}"],
     "d2c": ["task3.bench --gamma 2", "task3.banks --what students", f"task3.align --course-bank {CB}", "task3.quality"],
 }
 failed = []

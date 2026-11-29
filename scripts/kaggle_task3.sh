@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Bundle Task 3 code + course data as the private dataset abdul381/pa4-t3-code and push one stage kernel.
-#   scripts/kaggle_task3.sh smoke|prep|train|train_on|train_off|d4|d2c [prev_results_dir]
+#   scripts/kaggle_task3.sh smoke|prep|train|train_on|train_off|d4|d2c|align [prev_results_dir]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 STAGE=$1; PREV=${2:-}
@@ -19,6 +19,7 @@ cp data/course/data/public_manifests/*.json* "$B/data/course/data/public_manifes
 for f in data/course/data/public_locked/gsm8k_*.gz; do cp "$f" "$B/data/course/data/public_locked/$(basename "$f").bin"; done
 git rev-parse HEAD > "$B/CODE_SHA"
 [ -n "$PREV" ] && cp -R "$PREV" "$B/prev_results"
+[ -n "$PREV" ] && find "$B/prev_results" -name "*.gz" -exec mv {} {}.bin \;   # Kaggle would decompress .gz
 printf '{"id":"abdul381/pa4-t3-code","title":"pa4-t3-code","licenses":[{"name":"other"}]}' > "$B/dataset-metadata.json"
 if kaggle datasets status abdul381/pa4-t3-code >/dev/null 2>&1; then
   kaggle datasets version -p "$B" -r zip -m "code $(cut -c1-7 "$B/CODE_SHA") stage $STAGE"
