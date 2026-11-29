@@ -174,7 +174,7 @@ def spec(res, out, align):
                                            S_measured=st.mean(r["target"]["total_s"] / r["spec"]["total_s"] for r in D),
                                            target_passes_per_token=sum(x["target_passes"] for x in dsp) / sum(x["tokens"] for x in dsp),
                                            mean_tokens=st.mean(x["tokens"] for x in dsp), eos_frac=st.mean(x["eos"] for x in dsp),
-                                           bank_accept=align.get(("teacher", d, "1-64", dom, "all"), {}).get("accept")))
+                                           bank_accept=align.get(("teacher_pure_t1", d, "1-64", dom, "all"), {}).get("accept")))
                     for lo, hi in ((1, 16), (17, 32), (33, 64)):
                         D = [r for r in R if lo <= r["spec"]["tokens"] <= hi]
                         if D:
@@ -231,7 +231,7 @@ def bank_vs_measured(out, summary, align, plt):
     pts = []
     for r in summary:
         if r["tag"] == "main":
-            b = align.get(("teacher", r["draft"], "1-64", "all", "all"))
+            b = align.get(("teacher_pure_t1", r["draft"], "1-64", "all", "all"))
             if b:
                 pts.append((r["gamma"], r["draft"], b["accept"], r["accepted_examined"]))
     write_json(out / "t3_bank_vs_measured.json", pts)
