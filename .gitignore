@@ -5,6 +5,6 @@ data/course/
 data/cache/
 *.pt
 *.safetensors
-report/
+/report/
 .DS_Store
 outputs/
