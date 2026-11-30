@@ -1,0 +1,22 @@
+\begin{tabular}{llrlll}\toprule Attention & Training regime & $K$ & Near & Far & Mixed \\ \midrule
+Dense & Mixed & 4 & 100.0 & 100.0 & 100.0 \\
+Dense & Mixed & 8 & 100.0 & 100.0 & 100.0 \\
+Dense & Mixed & 16 & 37.6 [6.2, 99.9] & 37.6 [6.3, 100.0] & 37.6 [6.3, 99.9] \\
+\midrule
+Dense & Near & 16 & 100.0 & 99.9 & 100.0 \\
+\midrule
+Window & Near & 4 & 100.0 & 1.5 & 26.1 \\
+Window & Near & 8 & 100.0 & 1.6 & 24.2 \\
+Window & Near & 16 & 100.0 & 1.5 & 22.4 \\
+\midrule
+Window & Mixed & 16 & 7.2 & 1.5 & 4.2 \\
+\midrule
+Linear & Mixed & 4 & 31.5 [25.0, 44.5] & 31.5 [24.9, 44.2] & 30.9 [24.9, 42.7] \\
+Linear & Mixed & 8 & 40.6 [13.4, 94.8] & 40.4 [12.2, 95.7] & 40.4 [12.5, 95.6] \\
+Linear & Mixed & 16 & 6.5 & 6.3 & 6.3 \\
+\midrule
+Dilated & Mixed & 4 & 28.8 [27.4, 30.4] & 27.0 [26.3, 27.4] & 27.2 [26.0, 28.1] \\
+Dilated & Mixed & 16 & 6.6 & 6.2 & 6.3 \\
+\midrule
+Delta rule & Mixed & 16 & 100.0 & 100.0 & 100.0 \\
+\bottomrule\end{tabular}

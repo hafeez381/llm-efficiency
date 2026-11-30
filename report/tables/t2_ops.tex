@@ -1,0 +1,10 @@
+\begin{tabular}{lrrrrrr}\toprule & & \multicolumn{2}{c}{Latency (ms)} & \multicolumn{2}{c}{Extra allocated (MB)} & Peak reserved \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6} Operator & Output error & Forward & Forward + backward & Forward & Forward + backward & (MB) \\ \midrule
+Dense & $2.5\times10^{-3}$ & 94.7 & 249.0 & 3,296.7 & 6,534.9 & 7,732.2 \\
+Tiled, 256-token blocks & $1.7\times10^{-3}$ & 258.6 & 653.1 & 63.5 & 1,776.4 & 2,957.0 \\
+Tiled, 128-token blocks & $1.7\times10^{-3}$ & 1,006.4 & 2,356.9 & 60.0 & 2,299.8 & 4,588.6 \\
+Tiled, 64-token blocks & $1.7\times10^{-3}$ & 3,935.7 & 9,360.7 & 59.1 & 3,373.1 & 5,660.2 \\
+SDPA, default dispatch & $1.7\times10^{-3}$ & 5.8 & 28.9 & 8.4 & 67.6 & 2,363.5 \\
+SDPA, memory-efficient & $1.7\times10^{-3}$ & 6.5 & 29.0 & 8.4 & 67.6 & 2,363.5 \\
+SDPA, math & $1.7\times10^{-3}$ & 155.7 & 311.3 & 5,167.4 & 8,657.0 & 10,953.4 \\
+SDPA, FlashAttention & \multicolumn{6}{l}{Unsupported on the T4 at every length and precision.} \\
+\bottomrule\end{tabular}

@@ -1,0 +1,8 @@
+\begin{tabular}{rrrrrr}\toprule & \multicolumn{2}{c}{FP32, tiled and SDPA} & \multicolumn{2}{c}{FP16, tiled and SDPA} & FP16 dense \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5} Length & Output & Gradient & Output & Gradient & Output \\ \midrule
+256 & $6.6\times10^{-7}$ & $2.9\times10^{-6}$ & $2.0\times10^{-3}$ & $2.4\times10^{-3}$ & $2.0\times10^{-3}$ \\
+512 & $7.7\times10^{-7}$ & $3.8\times10^{-6}$ & $1.7\times10^{-3}$ & $2.5\times10^{-3}$ & $2.1\times10^{-3}$ \\
+1,024 & $5.7\times10^{-7}$ & $7.4\times10^{-6}$ & $1.4\times10^{-3}$ & $2.5\times10^{-3}$ & $2.0\times10^{-3}$ \\
+2,048 & $8.0\times10^{-7}$ & $1.2\times10^{-5}$ & $1.6\times10^{-3}$ & $2.5\times10^{-3}$ & $1.7\times10^{-3}$ \\
+4,096 & $8.0\times10^{-7}$ & $1.7\times10^{-5}$ & $1.4\times10^{-3}$ & $2.4\times10^{-3}$ & $3.1\times10^{-3}$ \\
+8,192 & $9.5\times10^{-7}$ & $2.0\times10^{-5}$ & $1.7\times10^{-3}$ & $3.5\times10^{-3}$ & $2.5\times10^{-3}$ \\
+\bottomrule\end{tabular}

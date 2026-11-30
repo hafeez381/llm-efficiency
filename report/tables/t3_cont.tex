@@ -1,0 +1,14 @@
+\begin{tabular}{llp{6.2cm}l}\toprule Prompt & Draft & Output (math shows the trailing words) & Outcome \\ \midrule
+GSM8K-0000 & Original & \dots eggs/day) /times /\$2//text(egg) = /\$8 /] Thus, Janet makes /\$8. & Truncated. \\
+GSM8K-0000 & Off-policy 6304 & \dots since the question asks for the net profit, the answer is negative. & Wrong. \\
+GSM8K-0000 & On-policy 6304 & \dots + 1 (breeding) + 2 * (seller) = 11 * \$2 = \$22 per day for eggs. & Wrong. \\
+GSM8K-0001 & Original & \dots the remaining 8 miles to reach an average speed of 4 miles per hour. & Wrong. \\
+GSM8K-0001 & Off-policy 6304 & \dots needs to walk the remaining distance is /(/boxed(6)/) miles per hour. & Correct. \\
+GSM8K-0001 & On-policy 6304 & \dots / time needed = part of time = 4/3 hours / 4 hours = 1/5 hour  $\to$  & Truncated. \\
+familiar-0000 & Original & May & Correct. \\
+familiar-0000 & Off-policy 6304 & May & Correct. \\
+familiar-0000 & On-policy 6304 & May & Correct. \\
+shifted-0000 & Original & October & Correct. \\
+shifted-0000 & Off-policy 6304 & October & Correct. \\
+shifted-0000 & On-policy 6304 & October & Correct. \\
+\bottomrule\end{tabular}

@@ -1,0 +1,8 @@
+\begin{tabular}{lrrrrrrrr}\toprule & Exact & Answer & Logit & Evidence & Packed & Share of & Key & Value \\ Method & match (\%) & NLL & KL & kept (\%) & (MB) & FP16 (\%) & error & error \\ \midrule
+FP16 & 100.0 & 0.0010 & 0 & -- & 112.5 & 100.0 & -- & -- \\
+Sink + recent & 33.3 & 1.8327 & 2.0982 & 33.3 & 32.2 & 28.7 & -- & -- \\
+Question-aware & 100.0 & 0.0008 & 0.0012 & 100.0 & 32.2 & 28.7 & -- & -- \\
+INT4 token-wise & 0.0 & 4.4113 & 5.5908 & -- & 32.2 & 28.7 & 0.148 & 0.099 \\
+INT4 channel-wise & 100.0 & 0.0016 & 0.0024 & -- & 32.2 & 28.7 & 0.007 & 0.099 \\
+Hybrid & 98.9 & 0.0113 & 0.0165 & 99.4 & 31.2 & 27.8 & 0.034 & 0.495 \\
+\bottomrule\end{tabular}

@@ -1,0 +1,13 @@
+\begin{tabular}{llrrr}\toprule Model & Mask & Near & Far & Mixed \\ \midrule
+Dense, mixed, $K=4$ & None. & 100.0 & 100.0 & 100.0 \\
+Dense, mixed, $K=4$ & Test-time window. & 100.0 & 1.4 & 26.3 \\
+Dense, mixed, $K=8$ & None. & 100.0 & 100.0 & 100.0 \\
+Dense, mixed, $K=8$ & Test-time window. & 100.0 & 1.7 & 24.3 \\
+Dense, mixed, $K=16$ & None. & 37.6 & 37.6 & 37.6 \\
+Dense, mixed, $K=16$ & Test-time window. & 38.2 & 1.4 & 10.0 \\
+Dense, near, $K=16$ & None. & 100.0 & 99.9 & 100.0 \\
+Dense, near, $K=16$ & Test-time window. & 100.0 & 1.6 & 22.5 \\
+Window, near, $K=4$ & Trained window. & 100.0 & 1.5 & 26.1 \\
+Window, near, $K=8$ & Trained window. & 100.0 & 1.6 & 24.2 \\
+Window, near, $K=16$ & Trained window. & 100.0 & 1.5 & 22.4 \\
+\bottomrule\end{tabular}

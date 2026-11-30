@@ -1,0 +1,396 @@
+\documentclass{article}
+
+\usepackage[main, final]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{cleveref}
+
+\makeatletter\renewcommand{\@notice}{}\makeatother
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
+
+\newcommand{\tablebody}[1]{\small\setlength{\tabcolsep}{4pt}\input{#1}}
+\newcommand{\apptable}[1]{\footnotesize\setlength{\tabcolsep}{3pt}\input{#1}}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+\title{Compression, Context Memory and Speculative Decoding}
+
+\author{%
+  Abdul Hafeez \\
+  Advanced Topics in Machine Learning, Fall 2026\\
+  \texttt{25280098@lums.edu.pk}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Inference efficiency methods prune weights, lower precision, restrict attention or verify several draft tokens in one target pass to cut language-model memory and latency. However, nominal drops in bits, nonzeros or attended pairs save wall-clock time only when hardware kernels exploit them, while approximations alter output distributions. We study this gap on an NVIDIA T4 graphics processing unit (GPU) across uniform and adaptive pruning and quantization on Qwen2.5-1.5B, tiled and sparse or recurrent recall on two-block Transformers, key--value (KV) cache compression on Qwen2.5-1.5B-Instruct, and speculative decoding with distilled Qwen2.5-0.5B-Instruct drafts. Model fidelity depends on preserving dominant products, i.e.\ weights on outlier input channels, question-attended evidence tokens, outlier key channels and error-correcting recurrent writes. Speed depends on kernel execution, since unaccelerated low-bit weights and caches dequantize to 16-bit products, post-score masks compute full score matrices, and a 24-layer draft step cost 0.80 to 0.86 of a 28-layer target step at batch size one. Nominal compression speeds inference only when fused kernels read fewer bytes or speculation removes enough serial steps to offset draft cost. All code and reproducible experiments are hosted at \url{https://github.com/hafeez381/llm-efficiency}.
+\end{abstract}
+
+\section{Introduction}
+Autoregressive decoding from a language model with parameters $\theta$ over vocabulary $\mathcal V$ samples $x_t\in\mathcal V$ from $p_\theta(x_t\mid x_{<t})$ across $T$ serial forward passes at batch size one, reading all weights and cached KV states at every step. Weight pruning and post-training quantization shrink parameter storage, whereas tiled kernels, sparse or recurrent attention and KV-cache compression target context-memory cost. Speculative decoding instead preserves $p_\theta$ while verifying multiple proposals from a smaller distilled draft in one target pass. We ask how weight magnitudes, activation outliers and sensitivity budgets govern pruning and quantization error (\Cref{sec:t1}), and how receptive fields, recurrent updates and KV grouping or selection govern recall and cache fidelity (\Cref{sec:t2}). We further ask how training-prefix distributions and per-round kernel costs govern speculative throughput (\Cref{sec:t3}), and when nominal compression yields measured hardware savings.
+
+\section{Experimental Setup}
+\paragraph{Hardware, software and timing.} All runs used one 16~GB NVIDIA T4 GPU under PyTorch 2.11.0 (CUDA 13.0) \citep{paszke2019pytorchimperativestylehighperformance} and Transformers 4.57.1 \citep{wolf2020huggingfacestransformersstateoftheartnatural} with seed 6304 and locked course dataset and checkpoint revisions (environment and deviations in Appendix~\ref{app:dev}). Timed paths were warmed up, CUDA-synchronized and compared at matched shapes within single sessions, with paired 95\% bootstrap confidence intervals (CIs) over $10{,}000$ resamples.
+
+\paragraph{Leakage guards.} Calibration, training, development and held-out splits were disjoint, and every allocation hyperparameter, recall intervention, retention rule and distillation checkpoint was frozen before accessing held-out evaluations.
+
+\section{Weight Pruning and Quantization}
+\label{sec:t1}
+\input{t1_section.tex}
+
+\section{Long-Context Attention and KV-Cache Compression}
+\label{sec:t2}
+\input{t2_section.tex}
+
+\section{Draft Distillation for Speculative Decoding}
+\label{sec:t3}
+\input{t3_section.tex}
+
+\section{Conclusion}
+Across the three tasks, output quality followed the error each method placed on the largest products of a forward pass, i.e.\ weights on outlier input channels (\Cref{sec:t1}) and outlier key channels and question-attended evidence (\Cref{sec:t2}). Exact speculative sampling left $p_\theta$ unchanged and changed only acceptance (\Cref{sec:t3}). Latency and peak memory followed what the executed kernels read and how many serial passes they ran. Formats expanded to FP16 before dense products therefore saved storage without speeding inference, and a draft whose step cost lay above the break-even point could not offset the target passes it saved.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{ref}
+
+\appendix
+\section{Experimental Setup: Environment, Leakage Guards and Deviations}
+\label{app:dev}
+
+\paragraph{Environment and revisions.} Every GPU session pinned Transformers 4.57.1 and the Hugging Face Hub client 0.36.2 on a 16~GB Tesla T4 under PyTorch 2.11.0 with CUDA 13.0. Tasks 2 and 3 and the Task 1 timing session recorded that PyTorch build, while the Task 1 compression session ran on the same platform image without recording it. All checkpoints and datasets were loaded at the revisions fixed by the course release, which the repository records.
+
+\paragraph{Leakage guards per task.} Runtime assertions verified checksums before every run. Task 1 calibrated Wanda, AWQ and Q3 probes on the same 128 C4 training sequences and tuned P3's $(M,\lambda)$ grid on 32 separate development sequences before scoring WikiText-2, C4 validation or HellaSwag. Task 2 selected the B3 delta-rule intervention from development curves prior to test evaluation and stripped gold answer fields before invoking KV retention policies. Task 3 verified zero overlap between the 800 distillation prompts and 120 held-out prompts, held out unseen extraction templates, and evaluated only final 40,000-token checkpoints.
+
+\paragraph{Deviations.} Without T4 sparse, 2:4 or low-bit GEMM kernels, compressed weights and KV caches were evaluated via FP16 dequantization before dense multiplications or SDPA. Because T4 (Compute Capability 7.5) does not support FlashAttention, PyTorch SDPA dispatched its memory-efficient fused kernel, and MQAR sparse masks zeroed scores after dense $QK^\top$ evaluation. Edited KV caches passed original token indices to rotary embeddings and physical cache indices to causal masking as required by Transformers 4.57.1. Because the course bank script triggered a library generator-argument error and inherited Qwen2.5's stored $1.1$ repetition penalty, we seeded global RNG identically, reran all Task 3 training and evaluation at pure temperature 1, and added a pure temperature-1 target bank alongside the supplied bank. Speculative $\gamma=2$ and $\gamma=4$ runs executed in separate T4 sessions (each paired internally with target-only baselines) with all five drafts resident in GPU memory ($8.23$~GB vs.\ $4.24$~GB for a single unmerged draft).
+
+\section{Pruning and Quantization: Supplementary Results}
+\label{app:t1}
+
+\paragraph{Implementation and selection.} Q1 packed little-endian $b$-bit codes and $b$-bit zero-points with one FP16 scale per 128 contiguous input columns using round-to-nearest-even (input dimensions $1{,}536$ and $8{,}960$ divide evenly by 128). AWQ searched 21 grid points $\alpha\in\{0,0.05,\dots,1\}$ per block across four groups of projections that share an input (query, key and value, output, gate and up, down), folding $1/c_j$ into preceding RMSNorms or up-projection rows. Because the output projection follows grouped-query attention, AWQ serialized 3~KiB of FP16 inverse scales per block within the matched budget. P3 searched $M\in\{5,7\}$ and $\lambda\in\{0.04,0.08,0.12\}$ on the 32-sequence development split, selecting $(M,\lambda)=(7,0.08)$ at $50\%$ and $(7,0.12)$ at $75\%$ with largest-remainder row rounding matching P2's exact zero counts. Q3's dynamic program used exact packed bytes and kept only Pareto-optimal partial allocations. Perplexity used 437 WikiText-2 and 177 C4 windows.
+
+\paragraph{Mean NLL and full HellaSwag scores.} Supporting the likelihood and downstream claims in \Cref{sec:t1}, \Cref{tab:t1-nll-hs2k} reports nominal bits per eligible weight, mean token NLL on both 50,000-token suites and raw plus character-normalized HellaSwag accuracy on all 2,000 validation examples for the nine headline models (512 diagnostic examples otherwise).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Nominal bits per eligible weight, held-out mean NLL ($N=50{,}000$) and zero-shot HellaSwag raw and character-normalized accuracy.}
+  \label{tab:t1-nll-hs2k}
+  \apptable{tables/t1_nll_hs2k.tex}
+\end{table}
+
+\paragraph{Paired uncertainty.} Confirming the statistical separations in \Cref{sec:t1}, \Cref{tab:t1-paired} provides paired differences and 95\% bootstrap CIs across all principal pruning and quantization comparisons.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Paired differences with 95\% bootstrap CIs over 437 WikiText-2 windows, 177 C4 windows and HellaSwag examples (512 for $75\%$ and 2:4 rows, 2,000 otherwise).}
+  \label{tab:t1-paired}
+  \apptable{tables/t1_paired.tex}
+\end{table}
+
+\paragraph{Compression--quality Pareto curves.} Visualizing the degradation regimes across sparsity and packed storage, \Cref{fig:t1-tradeoffs} shows Wanda dominating P1 across sparsities, P3 bending the $75\%$ cliff, and Q3 coinciding with Q2 at both byte budgets.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figures/t1_tradeoffs.pdf}
+  \caption{(a) WikiText-2 perplexity and (b) 512-example HellaSwag normalized accuracy against eligible-weight sparsity $S$. (c) WikiText-2 perplexity against packed model size (dashed lines mark FP16).}
+  \label{fig:t1-tradeoffs}
+\end{figure}
+
+\paragraph{Projection-level magnitude and activation diagnostics.} Explaining why Wanda outperforms magnitude pruning despite high score rank correlation, \Cref{tab:t1-rq11} shows that input-channel norm skew ($8.7$--$23.6\times$ max-to-median) causes magnitude pruning to zero $4$--$7\times$ more weights on top-$1\%$ activation channels. Across all 17 compressed models, layer error correlated at Spearman $\rho=0.97$ with WikiText-2 NLL, $0.98$ with C4 NLL and $-0.93$ with 512-example normalized accuracy.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Magnitude--Wanda Spearman correlation $\rho$, median channel-norm skew, top-$1\%$-channel zero share at $50\%$ sparsity, mask Jaccard overlap and P1/P2 layer-error ratio across the 28 blocks.}
+  \label{tab:t1-rq11}
+  \apptable{tables/t1_rq11.tex}
+\end{table}
+
+\paragraph{Blockwise sensitivity and sparsity profiles.} Providing the exact numerical values plotted in \Cref{fig:t1-sensitivity}, \Cref{tab:t1-blocks} confirms concentrated sensitivity in blocks 0, 2, 26 and 27 alongside near-zero INT8 probe noise ($\lvert\Delta_{\ell,8}\rvert\le0.06\times10^{-3}$ nats).
+
+\begin{table}[htbp]
+  \centering
+  \caption{OWL outlier ratio $D_\ell$ ($M=7$), isolated calibration $\Delta_{\ell,b}$ and P3 block sparsities $S_\ell$ across all 28 blocks.}
+  \label{tab:t1-blocks}
+  \apptable{tables/t1_blocks.tex}
+\end{table}
+
+\paragraph{Answer-margin mechanics.} Explaining why P3's perplexity improvement did not raise HellaSwag accuracy at $50\%$ sparsity while Q2 INT3 did, \Cref{tab:t1-decisions} shows that P3 shifted all four candidate log-likelihoods nearly uniformly whereas AWQ widened the correct-ending margin by $20\%$ of the median gap.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Paired HellaSwag candidate log-likelihood shift, correct-margin change in nats per character and prediction flips.}
+  \label{tab:t1-decisions}
+  \apptable{tables/t1_decisions.tex}
+\end{table}
+
+\paragraph{Qualitative HellaSwag cases and candidate scores.} Selected by a rule fixed before compression (the first 8 diagnostic IDs plus the 4 largest margin drops under P2 $75\%$ and Q1 INT3), \Cref{tab:t1-qual} tracks predicted endings and margins across eight models. \Cref{tab:t1-qual-full} shows the shared prompt context and all four candidate per-character log-likelihoods on Example 0 (where P2 and P3 flip between wrong endings) and Example 501 (where P2 $75\%$ drops the margin from $+0.28$ to $-1.38$).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Predicted ending and correct-ending margin in nats per character (positive when correct) on 8 pre-fixed cases and the 4 largest margin drops under P2 $75\%$ and Q1 INT3.}
+  \label{tab:t1-qual}
+  {\footnotesize\setlength{\tabcolsep}{1.5pt}\input{tables/t1_qual.tex}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Input prompt, four candidate endings ($^{\star}$ marks correct) and per-character log-likelihoods on pre-fixed Example 0 and largest-drop Example 501.}
+  \label{tab:t1-qual-full}
+  {\scriptsize\setlength{\tabcolsep}{2.2pt}\input{tables/t1_qual_full.tex}}
+\end{table}
+
+\paragraph{Dense-execution resource profile.} Confirming that unaccelerated sparsity and fake-quantized weights leave GPU memory and latency unchanged, \Cref{tab:t1-resources} reports packed size, post-calibration build time, prefill/decode latencies and peak memory (excluding the cold initial FP16 anchor at $383$~ms before T4 clocks stabilized).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Stored model size, post-calibration build time, median dense-FP16 latency over 10 runs and peak allocated GPU memory.}
+  \label{tab:t1-resources}
+  \apptable{tables/t1_resources.tex}
+\end{table}
+
+\section{Long-Context Attention and KV-Cache Compression: Supplementary Results}
+\label{app:t2}
+
+\paragraph{Operator numerical fidelity.} Verifying exactness across sequence lengths $L\in[256,8{,}192]$, \Cref{tab:t2-errors} shows that tiled and SDPA outputs and gradients deviate from FP32 dense attention solely within IEEE floating-point rounding ($2.0\times10^{-5}$ in FP32, $3.5\times10^{-3}$ in FP16).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Maximum absolute output and gradient error against FP32 dense causal attention across sequence lengths.}
+  \label{tab:t2-errors}
+  \apptable{tables/t2_errors.tex}
+\end{table}
+
+\paragraph{Operator latency, memory and backend support.} Separating forward pass cost from autograd backward cost at $L=8{,}192$, \Cref{tab:t2-ops} contrasts fused memory-efficient SDPA against Python tiling, dense attention, math SDPA and the unsupported T4 FlashAttention path, including peak reserved memory.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Output error, median forward and forward-plus-backward latency, extra allocated memory and peak reserved memory at $L=8{,}192$ in FP16 ($B=2,H=4,d=64$).}
+  \label{tab:t2-ops}
+  {\footnotesize\setlength{\tabcolsep}{2.2pt}\input{tables/t2_ops.tex}}
+\end{table}
+
+\paragraph{Length-scaling trajectories.} Illustrating asymptotic memory and compute scaling across $L$, \Cref{fig:t2-scaling} confirms linear forward memory under Python tiling and SDPA alongside quadratic autograd memory in the unfused Python loop.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figures/t2a_scaling_float16.pdf}
+  \caption{Median FP16 (a) forward latency, (b) forward-plus-backward latency, (c) forward extra allocated memory and (d) forward-plus-backward extra memory versus sequence length $L$ ($B=2,H=4,d=64$).}
+  \label{fig:t2-scaling}
+\end{figure}
+
+\paragraph{MQAR optimization dynamics.} Separating capacity failures from delayed phase transitions in \Cref{sec:t2}, \Cref{fig:t2-curves} shows rapid convergence by update 2,000 for delta-rule, near-window and $K\le8$ dense models versus late post-3,000 escapes for one $K=16$ dense seed and one $K=8$ linear seed.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figures/t2b_curves.pdf}
+  \caption{MQAR development accuracy (\%) across training updates (3-seed mean and min--max band) for (a) dense mixed, (b) dense near, (c) window near, (d) window mixed, (e) linear mixed, (f) dilated mixed and (g) delta-rule mixed.}
+  \label{fig:t2-curves}
+\end{figure}
+
+\paragraph{Regime-level recall accuracy.} Providing the full near, far and mixed breakdown behind \Cref{fig:t2-heatmap}, \Cref{tab:t2-recall} contrasts $100.0\%$ delta-rule recall at $K=16$ against window mixed-training collapse ($7.2\%$ near) and seed-split dense/linear runs.
+
+\begin{table}[htbp]
+  \centering
+  \caption{MQAR test accuracy (\%) at each model's training $K$ (3-seed mean, with min--max range when exceeding 1~pp).}
+  \label{tab:t2-recall}
+  \apptable{tables/t2_recall.tex}
+\end{table}
+
+\paragraph{Dilated stride-alignment test.} Testing whether stride-4 heads directly retrieve aligned far keys where $(\text{distance}-1)\bmod4=0$, \Cref{tab:t2-dilated} shows uniform accuracy across all four residues, ruling out learned single-hop dilated retrieval.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mixed-trained MQAR far-regime test accuracy (\%) stratified by $(\text{distance}-1)\bmod4$ (3-seed mean).}
+  \label{tab:t2-dilated}
+  \apptable{tables/t2_dilated.tex}
+\end{table}
+
+\paragraph{Train-versus-test locality control.} Isolating architectural receptive-field truncation from training dynamics, \Cref{tab:t2-mask} shows that imposing a 64-token mask at test time on converged dense models reproduces the $1.4$--$1.7\%$ far-regime chance floor of window-trained models while preserving $100.0\%$ near recall.
+
+\begin{table}[htbp]
+  \centering
+  \caption{MQAR test accuracy (\%) comparing unmasked dense models, test-time window-masked dense models and window-trained models.}
+  \label{tab:t2-mask}
+  \apptable{tables/t2_mask.tex}
+\end{table}
+
+\paragraph{Theoretical versus measured MQAR operator cost.} Contrasting analytical pair and state counts at $T=256$ with forward sweep benchmarks ($B=8,H=4,d=32$) and $K=16$ training times, \Cref{tab:t2-cost} quantifies the overhead of dense boolean masks, materialized linear prefix tensors and sequential delta recurrence.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Theoretical attended pairs and state elements per head ($T=256$) versus measured forward latency, 8,192-token extra memory ($B=8$) and 4,500-update training time.}
+  \label{tab:t2-cost}
+  \apptable{tables/t2_cost.tex}
+\end{table}
+
+\paragraph{Factorial KV breakdown and paired intervals.} Disaggregating the 180 retrieval prompts across the $2\times3\times3$ grid, \Cref{tab:t2-breakdown} shows sink-plus-recent eviction failing solely on start and middle positions and the hybrid dropping two 2,048-token, 8-distractor middle prompts, with paired 95\% CIs in \Cref{tab:t2-paired}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{KV-cache retrieval exact match (\%) stratified by context length, evidence position and distractor count.}
+  \label{tab:t2-breakdown}
+  \apptable{tables/t2_breakdown.tex}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Paired KV-cache differences across 180 prompts with 95\% bootstrap CIs (exact match in pp, NLL and KL in nats).}
+  \label{tab:t2-paired}
+  \apptable{tables/t2_paired.tex}
+\end{table}
+
+\paragraph{End-to-end KV systems profile.} Separating pre-question packed context size, live cache size (including the $1.1$~MB FP16 suffix and decoded tokens) and SDPA-allocated memory across both context lengths, \Cref{tab:t2-systems} confirms that only physical token eviction reduces decode-time memory and latency without low-bit kernels.
+
+\begin{table}[htbp]
+  \centering
+  \caption{KV systems profile over 90 prompts per length, showing median latencies/peaks and mean packed, live and allocated cache sizes.}
+  \label{tab:t2-systems}
+  {\scriptsize\setlength{\tabcolsep}{2.0pt}\input{tables/t2_systems.tex}}
+\end{table}
+
+\paragraph{Standalone cache pack/unpack benchmark.} Quantifying serialization and dequantization overhead at batch sizes 1 and 8 across 10 synchronized repetitions, \Cref{tab:t2-bench} shows per-step unpacking raising decode latency by $22$--$46\%$ over FP16.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Median serialized cache size, pack/unpack latency and unpacked single-step decode latency across batch sizes and lengths.}
+  \label{tab:t2-bench}
+  \apptable{tables/t2_bench.tex}
+\end{table}
+
+\paragraph{Aligned retrieval generations and retention masks.} On six 8-distractor prompts fixed by ID before compression (one per length and evidence position), \Cref{tab:t2-aligned} and \Cref{fig:t2-aligned} show question-aware eviction and the hybrid concentrating FP16 retention on the red evidence span. Sink-plus-recent misses non-final spans, and token-wise INT4 emits no valid five-digit code.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Extracted five-digit codes on six pre-fixed 8-distractor prompts ($^{\times}$ marks an incorrect retrieval).}
+  \label{tab:t2-aligned}
+  \apptable{tables/t2_aligned.tex}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figures/t2c_aligned_masks.pdf}
+  \caption{Context positions retained in FP16 (vertical ticks) alongside gold evidence spans (shaded red) for (a)--(c) nominal 2,048-token and (d)--(f) nominal 4,096-token prompts with end, middle and start evidence.}
+  \label{fig:t2-aligned}
+\end{figure}
+
+\section{Draft Distillation for Speculative Decoding: Supplementary Results}
+\label{app:t3}
+
+\paragraph{Markov joint-distribution verification.} Validating exact speculative sampling across all $3^3=27$ length-3 trajectories, \Cref{tab:t3-chi2} confirms close agreement between exact target probabilities and observed counts under positive-residual resampling alongside systematic bias when rejections resample from $p$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact joint probability $P$ and observed counts across $100{,}000$ length-3 Markov trajectories ($\gamma=2$) for exact residual versus naive $p$-resampling.}
+  \label{tab:t3-chi2}
+  \apptable{tables/t3_chi2.tex}
+\end{table}
+
+\paragraph{Distillation cost breakdown and loss trajectories.} Detailing the $6\times$ wall-clock gap in \Cref{sec:t3}, \Cref{tab:t3-train} and \Cref{fig:t3-loss} show student rollout generation dominating on-policy runtime while off-policy runs achieve lower initial and final batch KL on teacher-generated prefixes.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Distillation accounting at $40{,}000$ target-scored tokens ($1{,}081{,}344$ LoRA parameters), showing the mean KL of the first and last 5 updates in nats per token, phase runtimes and peak GPU memory.}
+  \label{tab:t3-train}
+  \apptable{tables/t3_train.tex}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figures/t3_loss.pdf}
+  \caption{Five-update moving-mean forward KL in nats per token against target-scored tokens for (a) off-policy and (b) on-policy distillation across seeds 6304 and 6305.}
+  \label{fig:t3-loss}
+\end{figure}
+
+\paragraph{Cross-bank divergence and expected acceptance.} \Cref{tab:t3-align} summarizes pure-target KL, greedy agreement and cross-bank $1-\operatorname{TV}$. \Cref{tab:t3-align-banks} reports forward KL, reverse KL and expected acceptance at positions 1--64 and 65--192 across all eight individual prefix banks (including the repetition-penalized supplied bank).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Token-weighted alignment at positions 1--64 on the pure target bank and expected acceptance $1-\operatorname{TV}$ (\%) across shared and averaged student rollout banks.}
+  \label{tab:t3-align}
+  \apptable{tables/t3_align.tex}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Per-bank forward KL / reverse KL / expected acceptance $1-\operatorname{TV}$ (\%) at positions 1--64, with positions 65--192 in parentheses.}
+  \label{tab:t3-align-banks}
+  {\scriptsize\setlength{\tabcolsep}{1.8pt}\input{tables/t3_align_banks.tex}}
+\end{table}
+
+\paragraph{Workload and position stratification.} Supporting the transfer analysis in \Cref{sec:t3}, \Cref{tab:t3-bins} shows distillation gains concentrated at early familiar-extraction positions (1--16) while math acceptance rises naturally at positions 65--192 across all drafts.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pure-target-bank expected acceptance $1-\operatorname{TV}$ (\%) stratified by prompt domain and response-position bin.}
+  \label{tab:t3-bins}
+  \apptable{tables/t3_align_bins.tex}
+\end{table}
+
+\paragraph{Aligned prefix-level disagreements.} On six target-bank prefixes fixed by ID before distillation, \Cref{tab:t3-disagree} shows distilled drafts sharpening probability on familiar extraction tokens while shifting top-token preference on \texttt{familiar-0001}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Most probable next token and probability mass under the target and three drafts at six pre-fixed target-bank prefixes.}
+  \label{tab:t3-disagree}
+  \apptable{tables/t3_disagree.tex}
+\end{table}
+
+\paragraph{Round-phase timing, fixed-length and domain/length breakdowns.} Quantifying the systems bottlenecks in \Cref{sec:t3}, \Cref{tab:t3-decomp} shows sequential draft passes dominating speculative runtime, and \Cref{tab:t3-fixed} isolates EOS-ignored 64-token math throughput and unmerged PEFT wrapper slowdown ($S_4=0.67$). \Cref{tab:t3-domain} stratifies empirical acceptance and speedup across prompt domains and realized output-length bins.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mean per-run speculative execution time decomposed into prefill, draft proposal, target verification, acceptance/residual sampling and cache cropping.}
+  \label{tab:t3-decomp}
+  \apptable{tables/t3_decomp.tex}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{EOS-ignored 64-token throughput diagnostic on 24 math prompts and unmerged PEFT adapter benchmark ($\gamma=4$), with 95\% bootstrap CIs on $S_\gamma$.}
+  \label{tab:t3-fixed}
+  \apptable{tables/t3_fixed.tex}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Empirical examined acceptance (\%) and measured speedup $S_\gamma$ by workload domain (40 runs/cell) and examined acceptance (\%) by realized output-length bin.}
+  \label{tab:t3-domain}
+  {\scriptsize\setlength{\tabcolsep}{2.3pt}\input{tables/t3_domain.tex}}
+\end{table}
+
+\paragraph{Standalone student quality and matched continuations.} \Cref{tab:t3-quality} gives the drafts' answer accuracy, truncation and exact-format compliance as standalone generators at 512- and 32-token caps. \Cref{tab:t3-cont} compares their repetition-0 outputs on four prompts fixed in advance.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Standalone student answer accuracy, math truncation rate and extraction exact-format compliance (\%) over 2 repetitions (120 math, 60 familiar, 60 shifted runs per draft).}
+  \label{tab:t3-quality}
+  \apptable{tables/t3_quality.tex}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Matched repetition-0 standalone continuations on four pre-fixed prompts (backslashes shown as / and braces as parentheses).}
+  \label{tab:t3-cont}
+  \apptable{tables/t3_cont.tex}
+\end{table}
+
+\end{document}
